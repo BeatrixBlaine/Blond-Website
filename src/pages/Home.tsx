@@ -282,7 +282,7 @@ const FAQS = [
   },
   {
     q: "When is everything available?",
-    a: "Every day is a little different. Most of our full selection is usually on the shelves by 9:00-10.00 AM, though some pastries arrive earlier and others later, depending on the day's bake. if there's something you've been looking forward to, we'd always recommend coming earlier in the day.",
+    a: "Every day is a little different. Most of our full selection is usually on the shelves by 9:00-10.00 AM, though some pastries arrive earlier and others later, depending on the day's bake. If there's something you've been looking forward to, we'd always recommend coming earlier in the day.",
   },
   {
     q: "What time do you usually sell out?",
