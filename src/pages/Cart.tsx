@@ -573,9 +573,9 @@ export default function Cart({
   const pickupForm = (
       <div className="mb-10 rounded-2xl border p-6 md:p-8" style={{ borderColor: r(0.14), backgroundColor: "rgba(255,255,255,0.55)" }}>
         <h3 className="font-display text-2xl mb-5" style={{ color: BRAND }}>Pickup details</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {/* Name Field */}
-          <div className="sm:col-span-2 xl:col-span-1">
+          <div>
             <label className="block text-sm font-sans font-medium mb-2" style={{ color: BRAND }}>
               Your Name
             </label>
@@ -584,7 +584,7 @@ export default function Cart({
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
               placeholder="Enter your name"
-              className="block w-full min-w-0 h-12 px-4 border rounded-lg font-sans text-sm focus:outline-none transition-colors"
+              className="w-full px-4 py-3 border rounded-lg font-sans text-sm focus:outline-none transition-colors"
               style={{
                 borderColor: r(0.2),
                 backgroundColor: BG,
@@ -596,7 +596,7 @@ export default function Cart({
           </div>
 
           {/* Date Field */}
-          <div className="min-w-0">
+          <div>
             <label className="block text-sm font-sans font-medium mb-2" style={{ color: BRAND }}>
               Pickup Date
             </label>
@@ -610,14 +610,11 @@ export default function Cart({
                   setPickupTime("");
                   }}
               min={getMinDate()}
-              // iOS/iPadOS Safari gives date inputs their own intrinsic width and height,
-              // which makes the box look oversized next to the other fields. Reset it.
-              className="block w-full min-w-0 max-w-full h-12 px-4 border rounded-lg font-sans text-sm text-left focus:outline-none transition-colors appearance-none [&::-webkit-date-and-time-value]:text-left [&::-webkit-date-and-time-value]:min-h-0"
+              className="w-full px-4 py-3 border rounded-lg font-sans text-sm focus:outline-none transition-colors"
               style={{
                 borderColor: r(0.2),
                 backgroundColor: BG,
                 color: BRAND,
-                WebkitAppearance: "none",
               }}
               onFocus={(e) => (e.currentTarget.style.borderColor = BRAND)}
               onBlur={(e) => (e.currentTarget.style.borderColor = r(0.2))}
@@ -634,7 +631,7 @@ export default function Cart({
           </div>
           
           {/* Pickup Time Field */}
-          <div className="min-w-0 sm:col-span-2 xl:col-span-1">
+          <div>
           <label
               className="block text-sm font-sans font-medium mb-2"
               style={{ color: BRAND }}
@@ -646,7 +643,7 @@ export default function Cart({
               value={pickupTime}
               onChange={(e) => setPickupTime(e.target.value)}
               disabled={!orderDate || !isBakeryOpen()}
-              className="block w-full min-w-0 h-12 px-4 border rounded-lg font-sans text-sm focus:outline-none transition-colors"
+              className="w-full px-4 py-3 border rounded-lg font-sans text-sm focus:outline-none transition-colors"
               style={{
               borderColor: r(0.2),
               backgroundColor: BG,
@@ -722,7 +719,7 @@ export default function Cart({
             <div className="mb-20">
               <div className="mb-10 flex flex-wrap items-baseline gap-5 border-b pb-6" style={{ borderColor: r(0.15) }}>
                 <h2 className="font-display text-5xl" style={{ color: BRAND }}>
-                  Viennoiserie
+                  Vienoisserrie
                 </h2>
               </div>
 
