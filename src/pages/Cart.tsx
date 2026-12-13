@@ -220,7 +220,7 @@ export default function Cart({
   // Adding Order state
   const [addedProductId, setAddedProductId] = useState<string | null>(null);
 
-  const orderSectionRef = useRef<HTMLDivElement>(null);
+  const orderSectionRef = useRef<HTMLElement>(null); // step 2, where the floating bag button scrolls to
   const notificationTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isScrollingToOrderRef = useRef(false);
 
@@ -610,7 +610,7 @@ export default function Cart({
       </section>
 
       {/* Step 2: pickup details */}
-      <section id="step-pickup" className="scroll-mt-24 py-16 md:py-24" style={{ backgroundColor: DEEP }}>
+      <section ref={orderSectionRef} id="step-pickup" className="scroll-mt-24 py-16 md:py-24" style={{ backgroundColor: DEEP }}>
         <div className={CONTAINER}>
           <StepHead n="02" title="When will you pick up?" />
           {pickupForm}
@@ -618,7 +618,7 @@ export default function Cart({
       </section>
 
       {/* Step 3: review and send */}
-      <div ref={orderSectionRef} id="your-order" className="scroll-mt-24 py-16 md:py-24">
+      <div id="your-order" className="scroll-mt-24 py-16 md:py-24">
         <div className={CONTAINER}>
           <StepHead n="03" title="Review and send" />
 
@@ -772,7 +772,10 @@ export default function Cart({
                 </div>
 
                 <p className="my-6 font-sans text-sm font-light leading-relaxed" style={{ color: r(0.78) }}>
-                  <span style={{ fontWeight: 600, color: BRAND }}>Note:</span> A 10% tax is included in the total. Availability is subject to final confirmation. Pre-orders must be placed at least 1 day in advance (H-1). Don't worry, we will send you a confirmation message as soon as you place your order!
+                  <span style={{ fontWeight: 600, color: BRAND }}>A little note before you order: </span>
+                  <br></br> 
+A 10% tax is already included in the total. We kindly ask that pre-orders be placed at least one day in advance (H-1). All orders are subject to availability, and we'll send you a little confirmation message once your order is received.
+Thank you for letting us be part of your day! 🥐
                 </p>
 
                 <button
@@ -786,12 +789,7 @@ export default function Cart({
                   <ExternalLink size={14} style={{ opacity: 0.7 }} />
                 </button>
 
-                <p className="mt-5 text-center font-sans text-sm" style={{ color: r(0.65) }}>
-                  For bulk orders & event inquiries, please contact us at{" "}
-                  <a href="mailto:blondbakeri@gmail.com" className="underline" style={{ color: BRAND }}>
-                    blondbakeri@gmail.com
-                  </a>
-                </p>
+                
               </div>
             </div>
           )}
