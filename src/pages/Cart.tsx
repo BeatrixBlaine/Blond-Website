@@ -1,7 +1,9 @@
-import { useNavigate } from "react-router-dom";
-import { useState, useEffect, useRef } from "react";
-import { ArrowLeft, Plus, Minus, Trash2, ExternalLink, ShoppingBag } from "lucide-react";
+import { Fragment, useState, useEffect, useRef } from "react";
+import { Plus, Minus, Trash2, ExternalLink, ShoppingBag, Check } from "lucide-react";
 import { Product, PRODUCTS } from "@/data/products";
+import { MENU_GROUPS, MENU_ITEMS, MenuItem } from "@/data/menu";
+import { BRAND, BG, DEEP, CONTAINER, r } from "@/lib/theme";
+import PageHeader from "@/app/components/PageHeader";
 import classicCroissant from "@/imports/classicCroissant2.jpeg";
 import painAuChocolat from "@/imports/painAu.jpeg";
 import beefSpecial from "@/imports/beefSpecial.jpeg";
@@ -23,262 +25,123 @@ import peanutButterPainAu from "@/imports/peanutButterPainAu1.jpeg";
 import cinnamonBun from "@/imports/cinnamonBun.jpeg";
 import pistachioCroissant from "@/imports/pistachioCroissant.jpeg";
 
-const BRAND = "#9E8465";
-const BG = "#FFF9F1";
 const PACKAGING_PRICE = 10000; // paper bag or box, same price
 
-function r(opacity: number) {
-  return `rgba(158,132,101,${opacity})`;
-}
+// Photo for each product id, used in the menu list and the order list
+const PHOTOS: Record<string, string> = {
+  "c-01": classicCroissant,
+  "c-02": painAuChocolat,
+  "c-03": cinnamonBun,
+  "c-04": pistachioCroissant,
+  "c-05": pistachioChoco,
+  "c-06": almondChoco,
+  "c-07": hazelnutPainSuisse,
+  "c-08": bananaCheddarPainSuisse,
+  "c-09": applePie,
+  "c-10": mixBerry,
+  "c-11": peanutButterPainAu,
+  "c-12": eggTart,
+  "c-13": beefSpecial,
+  "c-14": beefParmesan,
+  "c-15": mushroom,
+  "c-16": spinach,
+  "c-17": cheddar,
+  "c-18": tomatoConfit,
+  "ck-01": cookiesOriginal,
+  "ck-02": darkChocoCookies,
+};
 
-const CROISSANT_COLS: { name: string; desc: string; productId: string; image?: string }[][] = [
-  [
-    { name: "Traditional Butter Croissant", desc: "", productId: "c-01", image: classicCroissant},
-    { name: "Pain Au Chocolat", desc: "Filled with 52% dark chocolate.", productId: "c-02", image: painAuChocolat },
-    {
-      name: "Cinnamon Bun",
-      desc: "Croissant pastry baked in a muffin tin, rolled in cinnamon sugar and filled with cream cheese.",
-      productId: "c-03",
-      image: cinnamonBun,
-    },
-    {
-      name: "Pistachio Almond Croissant",
-      desc: "Twice-baked with pistachio and almond frangipane.",
-      productId: "c-04",
-      image: pistachioCroissant,
-    },
-    {
-      name: "Pistachio Almond Chocolatine",
-      desc: "Twice-baked dark chocolate, pistachio, and almond frangipane.",
-      productId: "c-05",
-      image: pistachioChoco,
-    },
-    {
-      name: "Almond Chocolatine",
-      desc: "Twice baked with dark chocolate and almond frangipane, finished with toasted almond flakes.",
-      productId: "c-06",
-      image: almondChoco,
-    },
-  ],
-  [
-    {
-      name: "Hazelnut Pain Suisse",
-      desc: "Our signature pain Suisse, filled with homemade hazelnut chocolate, custard, and hazelnut paste.",
-      productId: "c-07",
-      image: hazelnutPainSuisse,
-    },
-    {
-      name: "Banana & Cheddar Pain Suisse",
-      desc: "Filled with caramelized banana, custard, and cheddar cheese.",
-      productId: "c-08",
-      image: bananaCheddarPainSuisse,
-    },
-    {
-      name: "Apple & Cream Cheese",
-      desc: "Cross-laminated pastry with slow-cooked apple compote and brown sugar.",
-      productId: "c-09",
-      image: applePie,
-    },
-    {
-      name: "Mix Berries Flan",
-      desc: "Filled with berry compote, custard, and crème fromage.",
-      productId: "c-10",
-      image: mixBerry,
-    },
-    {
-      name: "Peanut Butter Pain Au Chocolat",
-      desc: "Twice-baked with housemade salted peanut butter and dark chocolate.",
-      productId: "c-11",
-      image: peanutButterPainAu,
-    },
-    {
-      name: "Egg Tart",
-      desc: "Silky baked custard in a flaky croissant pastry.",
-      productId: "c-12",
-      image: eggTart,
-    },
-  ],
-  [
-    {
-      name: "Beef Special",
-      desc: "Filled with beef bacon, béchamel, and parmesan cheese.",
-      productId: "c-13",
-      image: beefSpecial,
-    },
-    {
-      name: "Beef Parmesan",
-      desc: "Twice-baked with smoked beef and parmesan cheese.",
-      productId: "c-14",
-      image: beefParmesan,
-    },
-    {
-      name: "Creamy Spinach",
-      desc: "Filled with spinach, leek, and savoury cream.",
-      productId: "c-16",
-      image: spinach,
-    },
-    {
-      name: "Mushroom & Cheese Escargot",
-      desc: "Slow-roasted mushrooms with garlic, parsley, and cheese.",
-      productId: "c-15",
-      image: mushroom,
-    },
-    {
-      name: "Cheddar, Parmesan & Rosemary",
-      desc: "Croissant pastry shaped into a circle, filled with cheddar and parmesan, finished with rosemary.",
-      productId: "c-17",
-      image: cheddar,
-    },
-    {
-      name: "Tomato Confit, Basil & Cheese",
-      desc: "Filled with slow-roasted tomato confit, fresh basil, and whipped honey mustard cream cheese.",
-      productId: "c-18",
-      image: tomatoConfit,
-    },
-  ],
-];
-
-const COOKIES: { name: string; desc: string; productId: string; image?: string }[] = [
-  {
-    name: "Original Chocolate Chips with Maldon Salt",
-    desc: "Classic chocolate chip cookie finished with Maldon Sea Salt.",
-    productId: "ck-01",
-    image: cookiesOriginal,
-  },
-  {
-    name: "Peanut Butter Cookies",
-    desc: "Rich peanut butter cookie.",
-    productId: "ck-02",
-    image: darkChocoCookies,
-  },
-];
-
-// Photo for each product id, used in the order list
-const CART_PHOTOS: Record<string, string | undefined> = {};
-[...CROISSANT_COLS.flat(), ...COOKIES].forEach((item) => {
-  CART_PHOTOS[item.productId] = item.image;
-});
-
-interface MenuItem {
-  name: string;
-  desc: string;
-  productId: string;
-  image?: string;
-}
-
-// croissants: the first two columns are sweet (01-13), the last one is savoury (14-19)
-const SWEET_CROISSANTS: MenuItem[] = [...CROISSANT_COLS[0], ...CROISSANT_COLS[1]];
-const SAVOURY_CROISSANTS: MenuItem[] = CROISSANT_COLS[2];
-
-interface MenuCardProps {
+interface MenuRowProps {
   item: MenuItem;
-  number: number;
   price: number;
   quantity: number;
   added: boolean;
   onAdd: (productId: string) => void;
   onIncrease: (productId: string) => void;
   onDecrease: (productId: string) => void;
-  wide?: boolean;
 }
 
-// one menu item: photo, number, name, price, description and the Add button
-function MenuCard({ item, number, price, quantity, added, onAdd, onIncrease, onDecrease, wide = false }: MenuCardProps) {
+// one menu item as a row: photo, name, description, price and the Add button
+function MenuRow({ item, price, quantity, added, onAdd, onIncrease, onDecrease }: MenuRowProps) {
+  const photo = PHOTOS[item.productId];
+
   return (
-    <article
-      className={`group flex h-full overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
-        wide ? "flex-row" : "flex-row sm:flex-col"
-      }`}
-      style={{
-        borderColor: r(0.14),
-        backgroundColor: "rgba(255,255,255,0.55)",
-        boxShadow: `0 1px 2px ${r(0.05)}`,
-      }}
+    <div
+      className="grid grid-cols-[56px_1fr_auto] items-center gap-x-4 gap-y-2 border-b py-4 sm:grid-cols-[64px_1fr_auto_auto]"
+      style={{ borderColor: r(0.16) }}
     >
-      {/* Photo */}
       <div
-        className={`relative shrink-0 overflow-hidden ${
-          wide
-            ? "w-28 sm:w-2/5 sm:min-h-[240px]"
-            : "min-h-[7rem] w-28 sm:min-h-0 sm:w-full sm:aspect-[3/2]"
-        }`}
+        className="col-start-1 row-span-2 row-start-1 h-14 w-14 self-start overflow-hidden rounded-xl sm:row-span-1 sm:h-16 sm:w-16 sm:self-center"
         style={{ backgroundColor: r(0.08) }}
       >
-        {item.image && (
-          <img
-            src={item.image}
-            alt={item.name}
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-          />
-        )}
-        <span
-          className="absolute left-3 top-3 hidden rounded-full px-2.5 py-1 font-display text-xs select-none sm:block"
-          style={{ backgroundColor: "rgba(255,249,241,0.92)", color: BRAND }}
-        >
-          {String(number).padStart(2, "0")}
-        </span>
+        {photo && <img src={photo} alt={item.name} loading="lazy" className="h-full w-full object-cover" />}
       </div>
 
-      {/* Text */}
-      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5 lg:p-6">
-        <div className="flex items-baseline justify-between gap-4">
-          <p className="text-base font-medium leading-snug sm:text-lg" style={{ color: BRAND }}>
-            {item.name}
-          </p>
-          <span
-            className="whitespace-nowrap text-base font-medium"
-            style={{ color: BRAND, fontFamily: '"Times New Roman", Times, serif' }}
-          >
-            {(price / 1000).toFixed(0)}k
-          </span>
-        </div>
-
-        <p
-          className="mt-2 text-sm font-light leading-relaxed sm:min-h-[4.5rem] sm:text-[15px]"
-          style={{ color: r(0.82) }}
-        >
-          {item.desc}
+      <div className="col-start-2 row-start-1 min-w-0">
+        <p className="font-sans text-base font-medium leading-snug" style={{ color: BRAND }}>
+          {item.name}
         </p>
-
-        <div className="mt-auto flex items-center justify-between gap-3 pt-4 sm:pt-5">
-          <span className="text-[10px] uppercase tracking-[0.14em]" style={{ color: r(0.55) }}>
-            {quantity > 0 ? "In Bag" : ""}
-          </span>
-
-          {quantity > 0 ? (
-            <div className="flex items-center rounded-full border border-[#9E8465] text-[#9E8465]">
-              <button
-                onClick={() => onDecrease(item.productId)}
-                className="flex h-8 w-9 items-center justify-center rounded-l-full transition-colors duration-300 hover:bg-[#9E8465] hover:text-[#FFF9F1]"
-                aria-label={`Remove one ${item.name}`}
-              >
-                <Minus size={14} />
-              </button>
-              <span className="min-w-6 text-center font-sans text-sm">{quantity}</span>
-              <button
-                onClick={() => onIncrease(item.productId)}
-                className="flex h-8 w-9 items-center justify-center rounded-r-full transition-colors duration-300 hover:bg-[#9E8465] hover:text-[#FFF9F1]"
-                aria-label={`Add one more ${item.name}`}
-              >
-                <Plus size={14} />
-              </button>
-            </div>
-          ) : (
-            <button
-              onClick={() => onAdd(item.productId)}
-              className={`rounded-full border px-6 py-1.5 font-sans text-xs uppercase tracking-[0.15em] transition-all duration-300 ${
-                added
-                  ? "border-[#9E8465] bg-[#9E8465] text-[#FFF9F1]"
-                  : "border-[#9E8465] text-[#9E8465] hover:bg-[#9E8465] hover:text-[#FFF9F1]"
-              }`}
-            >
-              {added ? "✓" : "Add"}
-            </button>
-          )}
-        </div>
+        {item.desc && (
+          <p className="mt-0.5 line-clamp-2 font-sans text-[13px] font-light leading-snug" style={{ color: r(0.78) }}>
+            {item.desc}
+          </p>
+        )}
       </div>
-    </article>
+
+      <span
+        className="col-start-3 row-start-1 self-start whitespace-nowrap text-base font-medium sm:self-center"
+        style={{ color: BRAND, fontFamily: '"Times New Roman", Times, serif' }}
+      >
+        {(price / 1000).toFixed(0)}k
+      </span>
+
+      <div className="col-span-2 col-start-2 row-start-2 justify-self-start sm:col-span-1 sm:col-start-4 sm:row-start-1 sm:justify-self-end">
+        {quantity > 0 ? (
+          <div className="flex items-center rounded-full border border-[#9E8465] text-[#9E8465]">
+            <button
+              onClick={() => onDecrease(item.productId)}
+              className="flex h-8 w-9 items-center justify-center rounded-l-full transition-colors duration-300 hover:bg-[#9E8465] hover:text-[#FFF9F1]"
+              aria-label={`Remove one ${item.name}`}
+            >
+              <Minus size={14} />
+            </button>
+            <span className="min-w-6 text-center font-sans text-sm">{quantity}</span>
+            <button
+              onClick={() => onIncrease(item.productId)}
+              className="flex h-8 w-9 items-center justify-center rounded-r-full transition-colors duration-300 hover:bg-[#9E8465] hover:text-[#FFF9F1]"
+              aria-label={`Add one more ${item.name}`}
+            >
+              <Plus size={14} />
+            </button>
+          </div>
+        ) : (
+          <button
+            onClick={() => onAdd(item.productId)}
+            className={`rounded-full border px-6 py-1.5 font-sans text-xs uppercase tracking-[0.15em] transition-all duration-300 ${
+              added
+                ? "border-[#9E8465] bg-[#9E8465] text-[#FFF9F1]"
+                : "border-[#9E8465] text-[#9E8465] hover:bg-[#9E8465] hover:text-[#FFF9F1]"
+            }`}
+          >
+            {added ? "✓" : "Add"}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// numbered heading for each of the three steps
+function StepHead({ n, title }: { n: string; title: string }) {
+  return (
+    <div className="mb-6 flex items-baseline gap-4">
+      <span className="font-display text-4xl md:text-5xl" style={{ color: r(0.4) }}>
+        {n}
+      </span>
+      <h2 className="font-display text-3xl leading-tight md:text-5xl" style={{ color: BRAND }}>
+        {title}
+      </h2>
+    </div>
   );
 }
 
@@ -302,8 +165,6 @@ export default function Cart({
   onIncreaseQuantity,
   onDecreaseQuantity,
 }: CartProps) {
-  const navigate = useNavigate();
-  
   // Get product details for each cart item
   const cartItems = items
     .map((item) => {
@@ -571,7 +432,7 @@ export default function Cart({
 
   // Pickup details form (name, date and hour)
   const pickupForm = (
-      <div className="mb-10 rounded-2xl border p-6 md:p-8" style={{ borderColor: r(0.14), backgroundColor: "rgba(255,255,255,0.55)" }}>
+      <div className="rounded-2xl border p-6 md:p-8" style={{ borderColor: r(0.14), backgroundColor: "rgba(255,255,255,0.55)" }}>
         <h3 className="font-display text-2xl mb-5" style={{ color: BRAND }}>Pickup details</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
           {/* Name Field */}
@@ -674,322 +535,266 @@ export default function Cart({
       </div>
   );
 
+  // The three steps at the top of the page: done once there is something in the bag,
+  // once the pickup details are filled in, and the last one is the review itself
+  const goTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const pickupDone = customerName.trim() !== "" && orderDate !== "" && pickupTime !== "" && isBakeryOpen();
+  const steps = [
+    { id: "step-choose", label: "Choose", done: cartItems.length > 0 },
+    { id: "step-pickup", label: "Pickup", done: pickupDone },
+    { id: "your-order", label: "Review", done: false },
+  ];
+  const activeStep = steps.findIndex((step) => !step.done);
+
   return (
     <div style={{ backgroundColor: BG, color: BRAND, minHeight: "100vh" }}>
-      {/* Header */}
-      <header
-        className="fixed top-0 left-0 right-0 z-50"
-        style={{
-          backgroundColor: `rgba(255,249,241,0.96)`,
-          backdropFilter: "blur(8px)",
-          borderBottom: `1px solid ${r(0.12)}`,
-          boxShadow: `0 1px 12px ${r(0.06)}`,
-        }}
-      >
-        <nav className="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between" style={{ height: 68 }}>
-          <button
-            onClick={() => navigate("/")}
-            className="flex items-center gap-2 hover:opacity-60 transition-opacity"
-          >
-            <ArrowLeft size={20} style={{ color: BRAND }} />
-            <span className="text-sm tracking-[0.12em] uppercase" style={{ color: r(0.55) }}>
-              Back
-            </span>
-          </button>
+      <PageHeader label="Pre-order" />
 
-          <div className="flex items-center gap-3">
-            <span className="text-sm tracking-[0.12em] uppercase" style={{ color: r(0.55) }}>
-              Pre-order
-            </span>
-          </div>
-        </nav>
-      </header>
-
-      {/* Main Content */}
-      <div className="pt-32 pb-20">
-        <div className="max-w-4xl lg:max-w-7xl mx-auto px-6 lg:px-12">
-          {/* Heading
-          <div className="mb-16">
-            <h1 className="font-display text-6xl md:text-7xl" style={{ color: BRAND }}>
-              Pre-order
-            </h1>
-          </div> */}
-
-          {/* Menu Section */}
-          <div className="mb-24">
-
-            {/* Croissants */}
-            <div className="mb-20">
-              <div className="mb-10 flex flex-wrap items-baseline gap-5 border-b pb-6" style={{ borderColor: r(0.15) }}>
-                <h2 className="font-display text-5xl" style={{ color: BRAND }}>
-                  Viennoiserie
-                </h2>
-              </div>
-
-              {[
-                { label: "Sweet", list: SWEET_CROISSANTS, start: 1 },
-                { label: "Savoury", list: SAVOURY_CROISSANTS, start: SWEET_CROISSANTS.length + 1 },
-              ].map((group) => (
-                <div key={group.label} className="mb-12 last:mb-0">
-                  <div className="mb-6 flex items-center gap-4">
-                    <span className="text-xs uppercase tracking-[0.25em]" style={{ color: r(0.6) }}>
-                      {group.label}
+      {/* Step 1: choose */}
+      <section id="step-choose" className="scroll-mt-24 pb-16 pt-28 md:pb-24 md:pt-36">
+        <div className={CONTAINER}>
+          <ol className="mb-12 flex items-center gap-3 font-sans text-xs uppercase tracking-[0.1em] sm:gap-4 sm:text-[13px]">
+            {steps.map((step, idx) => (
+              <Fragment key={step.id}>
+                {idx > 0 && <li aria-hidden="true" className="h-px max-w-[120px] flex-1" style={{ backgroundColor: r(0.25) }} />}
+                <li>
+                  <button
+                    onClick={() => goTo(step.id)}
+                    className="flex items-center gap-2 transition-opacity hover:opacity-70"
+                    style={{ opacity: step.done || idx === activeStep ? 1 : 0.55 }}
+                  >
+                    <span
+                      className="grid h-7 w-7 place-items-center rounded-full border text-xs"
+                      style={
+                        step.done || idx === activeStep
+                          ? { backgroundColor: BRAND, color: BG, borderColor: BRAND }
+                          : { borderColor: BRAND }
+                      }
+                    >
+                      {step.done ? <Check size={14} /> : idx + 1}
                     </span>
-                    <span className="flex-1 border-t" style={{ borderColor: r(0.15) }} />
-                  </div>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8">
-                    {group.list.map((item, i) => (
-                      <MenuCard
-                        key={item.productId}
-                        item={item}
-                        number={group.start + i}
-                        price={PRODUCTS.find((p: Product) => p.id === item.productId)?.price ?? 0}
-                        quantity={items.find((cartItem) => cartItem.productId === item.productId)?.quantity ?? 0}
-                        added={addedProductId === item.productId}
-                        onAdd={handleAddItem}
-                        onIncrease={onIncreaseQuantity}
-                        onDecrease={onDecreaseQuantity}
-                      />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+                    {step.label}
+                  </button>
+                </li>
+              </Fragment>
+            ))}
+          </ol>
 
-            {/* Cookies */}
-            <div>
-              <div className="mb-10 flex flex-wrap items-baseline gap-5 border-b pb-6" style={{ borderColor: r(0.15) }}>
-                <h2 className="font-display text-5xl" style={{ color: BRAND }}>
-                  Cookies
-                </h2>
+          <StepHead n="01" title="Choose your pastries" />
+
+          {MENU_GROUPS.map((group) => (
+            <div key={group.key}>
+              <div className="mb-2 mt-10 flex items-center gap-4">
+                <span className="font-sans text-xs uppercase tracking-[0.25em]" style={{ color: r(0.7) }}>
+                  {group.title}
+                </span>
+                <span className="flex-1 border-t" style={{ borderColor: r(0.15) }} />
               </div>
-              <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2 lg:gap-8">
-                {COOKIES.map((item, i) => (
-                  <MenuCard
+              <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-12">
+                {MENU_ITEMS.filter((item) => item.group === group.key).map((item) => (
+                  <MenuRow
                     key={item.productId}
                     item={item}
-                    number={i + 1}
                     price={PRODUCTS.find((p: Product) => p.id === item.productId)?.price ?? 0}
                     quantity={items.find((cartItem) => cartItem.productId === item.productId)?.quantity ?? 0}
                     added={addedProductId === item.productId}
                     onAdd={handleAddItem}
-                        onIncrease={onIncreaseQuantity}
-                        onDecrease={onDecreaseQuantity}
-                    wide
+                    onIncrease={onIncreaseQuantity}
+                    onDecrease={onDecreaseQuantity}
                   />
                 ))}
               </div>
             </div>
-          </div>
+          ))}
+        </div>
+      </section>
 
-          {/* Divider */}
-          <div className="my-16 border-t" style={{ borderColor: r(0.15) }} />
+      {/* Step 2: pickup details */}
+      <section id="step-pickup" className="scroll-mt-24 py-16 md:py-24" style={{ backgroundColor: DEEP }}>
+        <div className={CONTAINER}>
+          <StepHead n="02" title="When will you pick up?" />
+          {pickupForm}
+        </div>
+      </section>
 
-          {/* Your Order Section */}
-          <div ref={orderSectionRef} className="max-w-6xl mx-auto px-6 lg:px-12 scroll-mt-24" id="your-order">
-            <h2 className="font-display text-5xl md:text-6xl mb-8" style={{ color: BRAND }}>
-              Your Order
-            </h2>
+      {/* Step 3: review and send */}
+      <div ref={orderSectionRef} id="your-order" className="scroll-mt-24 py-16 md:py-24">
+        <div className={CONTAINER}>
+          <StepHead n="03" title="Review and send" />
 
-            {cartItems.length === 0 ? (
-            <>
-              {pickupForm}
-
-              {/* Empty Cart */}
+          {cartItems.length === 0 ? (
             <div
-              className="text-center py-20 rounded-lg"
-              style={{ backgroundColor: r(0.04), border: `1px solid ${r(0.12)}` }}
+              className="rounded-2xl border px-6 py-14 text-center"
+              style={{ borderColor: r(0.14), backgroundColor: "rgba(255,255,255,0.55)" }}
             >
-              <p className="text-xl font-sans mb-6" style={{ color: r(0.7) }}>
-                Your cart is empty
+              <p className="mb-6 font-sans text-lg" style={{ color: r(0.7) }}>
+                Your bag is empty
               </p>
               <button
-                onClick={() => navigate("/")}
-                className="inline-flex rounded items-center gap-2 px-8 py-3 text-sm tracking-[0.15em] uppercase transition-all duration-300 font-sans"
+                onClick={() => goTo("step-choose")}
+                className="inline-flex items-center gap-2 rounded px-8 py-3 font-sans text-sm uppercase tracking-[0.15em] transition-opacity hover:opacity-85"
                 style={{ backgroundColor: BRAND, color: BG }}
-                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.opacity = "0.85")}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.opacity = "1")}
               >
-                <ArrowLeft size={16} />
-                Return to Home
+                Choose pastries
               </button>
             </div>
-            </>
           ) : (
-            <>
-              {/* Friendly Note */}
-              <p
-                className="text-sm font-sans font-light text-center mb-10 lg:hidden"
-                style={{ color: r(0.65) }}
-              >
-                Almost there! Please scroll down to review your order and place it with us.
-              </p>
+            <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[7fr_5fr] lg:gap-14">
+              {/* Left: items */}
+              <div style={{ borderTop: `1px solid ${r(0.12)}` }}>
+                {cartItems.map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex items-center gap-4 border-b py-5"
+                    style={{ borderColor: r(0.12) }}
+                  >
+                    {PHOTOS[item.id] ? (
+                      <img
+                        src={PHOTOS[item.id]}
+                        alt={item.name}
+                        className="h-20 w-20 flex-shrink-0 rounded-xl object-cover"
+                      />
+                    ) : (
+                      <div className="h-20 w-20 flex-shrink-0 rounded-xl" style={{ backgroundColor: r(0.08) }} />
+                    )}
 
-              <div className="grid grid-cols-1 lg:grid-cols-[7fr_5fr] gap-10 lg:gap-14 items-start">
-                {/* Left: pickup details and items */}
-                <div>
-                  {pickupForm}
+                    <div className="min-w-0 flex-1">
+                      <p className="font-sans text-base font-medium leading-snug" style={{ color: BRAND }}>
+                        {item.name}
+                      </p>
+                      <p className="mt-1 font-sans text-sm font-light" style={{ color: r(0.72) }}>
+                        {formatPrice(item.price)} per item
+                      </p>
 
-                  <h3 className="font-display text-2xl mb-2" style={{ color: BRAND }}>Items</h3>
-                  <div style={{ borderTop: `1px solid ${r(0.12)}` }}>
-                    {cartItems.map((item) => (
-                      <div
-                        key={item.id}
-                        className="flex gap-4 py-5 border-b items-center"
-                        style={{ borderColor: r(0.12) }}
-                      >
-                        {CART_PHOTOS[item.id] ? (
-                          <img
-                            src={CART_PHOTOS[item.id]}
-                            alt={item.name}
-                            className="w-20 h-20 rounded-xl object-cover flex-shrink-0"
-                          />
-                        ) : (
-                          <div className="w-20 h-20 rounded-xl flex-shrink-0" style={{ backgroundColor: r(0.08) }} />
-                        )}
+                      <div className="mt-3 flex items-center gap-4">
+                        {/* Quantity Controls */}
+                        <div
+                          className="inline-flex items-center gap-2 rounded-full border px-2 py-1"
+                          style={{ borderColor: r(0.25) }}
+                        >
+                          <button
+                            onClick={() => onDecreaseQuantity(item.id)}
+                            className="p-1 transition-opacity hover:opacity-60"
+                            style={{ color: BRAND }}
+                            aria-label="Decrease quantity"
+                          >
+                            <Minus size={14} />
+                          </button>
 
-                        <div className="flex-1 min-w-0">
-                          <p className="text-base font-sans font-medium leading-snug" style={{ color: BRAND }}>
-                            {item.name}
-                          </p>
-                          <p className="text-sm font-sans font-light mt-1" style={{ color: r(0.72) }}>
-                            {formatPrice(item.price)} per item
-                          </p>
+                          <span className="w-5 text-center font-sans text-sm font-medium" style={{ color: BRAND }}>
+                            {item.cartQuantity}
+                          </span>
 
-                          <div className="mt-3 flex items-center gap-4">
-                            {/* Quantity Controls */}
-                            <div
-                              className="inline-flex items-center gap-2 px-2 py-1 border rounded-full"
-                              style={{ borderColor: r(0.25) }}
-                            >
-                              <button
-                                onClick={() => onDecreaseQuantity(item.id)}
-                                className="p-1 hover:opacity-60 transition-opacity"
-                                style={{ color: BRAND }}
-                                aria-label="Decrease quantity"
-                              >
-                                <Minus size={14} />
-                              </button>
-
-                              <span className="w-5 text-center font-sans font-medium text-sm" style={{ color: BRAND }}>
-                                {item.cartQuantity}
-                              </span>
-
-                              <button
-                                onClick={() => onIncreaseQuantity(item.id)}
-                                className="p-1 hover:opacity-60 transition-opacity"
-                                style={{ color: BRAND }}
-                                aria-label="Increase quantity"
-                              >
-                                <Plus size={14} />
-                              </button>
-                            </div>
-
-                            {/* Remove Button */}
-                            <button
-                              onClick={() => onRemoveItem(item.id)}
-                              className="p-1 hover:opacity-60 transition-opacity"
-                              style={{ color: r(0.45) }}
-                              aria-label="Remove item"
-                            >
-                              <Trash2 size={16} />
-                            </button>
-                          </div>
+                          <button
+                            onClick={() => onIncreaseQuantity(item.id)}
+                            className="p-1 transition-opacity hover:opacity-60"
+                            style={{ color: BRAND }}
+                            aria-label="Increase quantity"
+                          >
+                            <Plus size={14} />
+                          </button>
                         </div>
 
-                        <p className="text-base font-sans font-medium self-start pt-1" style={{ color: BRAND }}>
-                          {formatPrice(item.price * item.cartQuantity)}
-                        </p>
+                        {/* Remove Button */}
+                        <button
+                          onClick={() => onRemoveItem(item.id)}
+                          className="p-1 transition-opacity hover:opacity-60"
+                          style={{ color: r(0.45) }}
+                          aria-label="Remove item"
+                        >
+                          <Trash2 size={16} />
+                        </button>
                       </div>
-                    ))}
-
-                    {/* Packaging: paper bag or box */}
-                    <div className="py-5 flex items-center justify-between">
-                      <div>
-                        <p className="text-base font-sans font-medium" style={{ color: BRAND }}>
-                          {packagingName}
-                        </p>
-                        <p className="text-sm font-sans font-light mt-1" style={{ color: r(0.72) }}>
-                          10k
-                        </p>
-                      </div>
-
-                      <span className="text-sm font-sans" style={{ color: r(0.55) }}>
-                        Included
-                      </span>
                     </div>
+
+                    <p className="self-start pt-1 font-sans text-base font-medium" style={{ color: BRAND }}>
+                      {formatPrice(item.price * item.cartQuantity)}
+                    </p>
                   </div>
-                </div>
+                ))}
 
-                {/* Right: summary */}
-                <div
-                  className="rounded-2xl border p-6 md:p-8 lg:sticky lg:top-24"
-                  style={{ borderColor: r(0.14), backgroundColor: "rgba(255,255,255,0.55)" }}
-                >
-                  <h3 className="font-display text-2xl mb-6" style={{ color: BRAND }}>Summary</h3>
-
-                  <div className="space-y-3">
-                    {/* Subtotal */}
-                    <div className="flex items-center justify-between">
-                      <span className="text-base font-sans" style={{ color: r(0.75) }}>
-                        Subtotal
-                      </span>
-                      <span className="text-lg font-sans" style={{ color: BRAND }}>
-                        {formatTotal(subtotal)}
-                      </span>
-                    </div>
-
-                    {/* Tax */}
-                    <div className="flex items-center justify-between">
-                      <span className="text-base font-sans" style={{ color: r(0.75) }}>
-                        Tax (10%)
-                      </span>
-                      <span className="text-lg font-sans" style={{ color: BRAND }}>
-                        {formatTotal(tax)}
-                      </span>
-                    </div>
-
-                    {/* Total */}
-                    <div className="flex items-baseline justify-between pt-4 border-t" style={{ borderColor: r(0.15) }}>
-                      <span className="text-lg font-sans font-medium" style={{ color: r(0.85) }}>
-                        Total
-                      </span>
-                      <span className="text-3xl font-display" style={{ color: BRAND }}>
-                        {formatTotal(total)}
-                      </span>
-                    </div>
+                {/* Packaging: paper bag or box */}
+                <div className="flex items-center justify-between py-5">
+                  <div>
+                    <p className="font-sans text-base font-medium" style={{ color: BRAND }}>
+                      {packagingName}
+                    </p>
+                    <p className="mt-1 font-sans text-sm font-light" style={{ color: r(0.72) }}>
+                      10k
+                    </p>
                   </div>
 
-                  <p className="text-sm font-sans font-light leading-relaxed my-6" style={{ color: r(0.78) }}>
-                    <span style={{ fontWeight: 600, color: BRAND }}>Note:</span> A 10% tax is included in the total. Availability is subject to final confirmation. Pre-orders must be placed at least 1 day in advance (H-1). Don't worry, we will send you a confirmation message as soon as you place your order!
-                  </p>
-
-                  <button
-                    onClick={handleOrder}
-                    className="w-full rounded inline-flex items-center justify-center gap-2 px-8 py-4 text-sm tracking-[0.15em] uppercase transition-all duration-300 font-sans"
-                    style={{ backgroundColor: BRAND, color: BG }}
-                    onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.opacity = "0.85")}
-                    onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.opacity = "1")}
-                  >
-                    Send Order via WhatsApp
-                    <ExternalLink size={14} style={{ opacity: 0.7 }} />
-                  </button>
-
-                  <p className="text-sm font-sans text-center mt-5" style={{ color: r(0.65) }}>
-                    For bulk orders & event inquiries, please contact us at{" "}
-                    <a
-                      href="mailto:blondbakeri@gmail.com"
-                      className="underline"
-                      style={{ color: BRAND }}
-                    >
-                      blondbakeri@gmail.com
-                    </a>
-                  </p>
+                  <span className="font-sans text-sm" style={{ color: r(0.55) }}>
+                    Included
+                  </span>
                 </div>
               </div>
-            </>
+
+              {/* Right: summary */}
+              <div
+                className="rounded-2xl border p-6 md:p-8 lg:sticky lg:top-24"
+                style={{ borderColor: r(0.14), backgroundColor: "rgba(255,255,255,0.55)" }}
+              >
+                <h3 className="mb-6 font-display text-2xl" style={{ color: BRAND }}>
+                  Summary
+                </h3>
+
+                <div className="space-y-3">
+                  {/* Subtotal */}
+                  <div className="flex items-center justify-between">
+                    <span className="font-sans text-base" style={{ color: r(0.75) }}>
+                      Subtotal
+                    </span>
+                    <span className="font-sans text-lg" style={{ color: BRAND }}>
+                      {formatTotal(subtotal)}
+                    </span>
+                  </div>
+
+                  {/* Tax */}
+                  <div className="flex items-center justify-between">
+                    <span className="font-sans text-base" style={{ color: r(0.75) }}>
+                      Tax (10%)
+                    </span>
+                    <span className="font-sans text-lg" style={{ color: BRAND }}>
+                      {formatTotal(tax)}
+                    </span>
+                  </div>
+
+                  {/* Total */}
+                  <div className="flex items-baseline justify-between border-t pt-4" style={{ borderColor: r(0.15) }}>
+                    <span className="font-sans text-lg font-medium" style={{ color: r(0.85) }}>
+                      Total
+                    </span>
+                    <span className="font-display text-3xl" style={{ color: BRAND }}>
+                      {formatTotal(total)}
+                    </span>
+                  </div>
+                </div>
+
+                <p className="my-6 font-sans text-sm font-light leading-relaxed" style={{ color: r(0.78) }}>
+                  <span style={{ fontWeight: 600, color: BRAND }}>Note:</span> A 10% tax is included in the total. Availability is subject to final confirmation. Pre-orders must be placed at least 1 day in advance (H-1). Don't worry, we will send you a confirmation message as soon as you place your order!
+                </p>
+
+                <button
+                  onClick={handleOrder}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded px-8 py-4 font-sans text-sm uppercase tracking-[0.15em] transition-all duration-300"
+                  style={{ backgroundColor: BRAND, color: BG }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.opacity = "0.85")}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.opacity = "1")}
+                >
+                  Send Order via WhatsApp
+                  <ExternalLink size={14} style={{ opacity: 0.7 }} />
+                </button>
+
+                <p className="mt-5 text-center font-sans text-sm" style={{ color: r(0.65) }}>
+                  For bulk orders & event inquiries, please contact us at{" "}
+                  <a href="mailto:blondbakeri@gmail.com" className="underline" style={{ color: BRAND }}>
+                    blondbakeri@gmail.com
+                  </a>
+                </p>
+              </div>
+            </div>
           )}
-          </div>
         </div>
       </div>
 

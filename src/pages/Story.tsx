@@ -1,0 +1,119 @@
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import PageHeader from "@/app/components/PageHeader";
+import { STORY_PARTS } from "@/data/story";
+import { BRAND, BG, CONTAINER, EYEBROW, r } from "@/lib/theme";
+import storefront from "@/imports/storefront10.jpeg";
+import storyPhoto2 from "@/imports/storelogo.jpeg";
+import storyPhoto3 from "@/imports/storeFrontDesk.jpeg";
+
+// One photo per chapter of the story
+const PHOTOS = [
+  { src: storefront, alt: "The front door of Blond bakery" },
+  { src: storyPhoto2, alt: "Pastries on the shelves at Blond" },
+  { src: storyPhoto3, alt: "Blond bakery through the window" },
+];
+
+export default function Story() {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const previousTitle = document.title;
+    document.title = "Our Story | Blond the Bakery";
+    return () => {
+      document.title = previousTitle;
+    };
+  }, []);
+
+  return (
+    <div style={{ backgroundColor: BG, color: BRAND, minHeight: "100vh" }}>
+      <PageHeader label="Our story" />
+
+      {/* Title and the opening line of the story */}
+      <section className="pt-32 pb-6 md:pt-40">
+        <div className={CONTAINER}>
+          <h1 className="font-display text-6xl md:text-8xl leading-none" style={{ color: BRAND }}>
+            Story
+          </h1>
+          <p className="mt-6 max-w-2xl font-display italic text-2xl md:text-3xl leading-snug" style={{ color: BRAND }}>
+            “{STORY_PARTS[0][0]}”
+          </p>
+        </div>
+      </section>
+
+      {/* The three chapters, photo and text side by side */}
+      <section className="pt-10 pb-20 md:pt-16 md:pb-28">
+        <div className={`${CONTAINER} space-y-20 md:space-y-28`}>
+          {STORY_PARTS.map((paragraphs, i) => {
+            const photo = PHOTOS[i % PHOTOS.length];
+            const flip = i % 2 === 1;
+            // the opening line is already shown at the top of the page
+            const body = i === 0 ? paragraphs.slice(1) : paragraphs;
+
+            return (
+              <div
+                key={i}
+                className={`grid grid-cols-1 items-center gap-10 lg:gap-20 ${
+                  flip ? "lg:grid-cols-[6fr_5fr]" : "lg:grid-cols-[5fr_6fr]"
+                }`}
+              >
+                <div
+                  className={`overflow-hidden rounded-2xl aspect-[4/3] lg:aspect-[4/5] ${flip ? "lg:order-2" : ""}`}
+                  style={{ backgroundColor: r(0.08) }}
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                    style={{ filter: "saturate(0.9) brightness(1.03)" }}
+                  />
+                </div>
+
+                <div>
+                  <p className={EYEBROW} style={{ color: r(0.65) }}>
+                    Chapter {i + 1}
+                  </p>
+                  <div
+                    className="space-y-5 text-left font-sans text-sm font-light leading-relaxed md:text-[15px] md:leading-[1.8]"
+                    style={{ color: r(0.9) }}
+                  >
+                    {body.map((text, j) => (
+                      <p key={j}>{text}</p>
+                    ))}
+
+                    {i === STORY_PARTS.length - 1 && (
+                      <p
+                        className="pt-3 text-base"
+                        style={{ fontFamily: '"Times New Roman", Times, serif', color: BRAND }}
+                      >
+                        — Addina
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Next step */}
+      <section style={{ backgroundColor: BRAND }}>
+        <div className={`${CONTAINER} flex flex-col gap-6 py-16 sm:flex-row sm:items-center sm:justify-between`}>
+          <h2 className="font-display text-3xl md:text-4xl" style={{ color: BG }}>
+            Come and taste it.
+          </h2>
+          <button
+            onClick={() => navigate("/menu")}
+            className="self-start rounded border px-8 py-3 text-sm uppercase tracking-[0.15em] font-sans transition-opacity hover:opacity-80 sm:self-auto"
+            style={{ borderColor: "rgba(255,249,241,0.6)", color: BG }}
+          >
+            See the menu
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+}

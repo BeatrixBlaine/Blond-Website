@@ -3,6 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { Phone, Mail } from "lucide-react";
 import type { CartItem } from "@/pages/Cart";
 import { PRODUCTS } from "@/data/products";
+import { MENU_ITEMS } from "@/data/menu";
+import { STORY_PARTS } from "@/data/story";
+import { BRAND, BG, DEEP, CONTAINER, SECTION, H2, EYEBROW, r } from "@/lib/theme";
 import {
   Menu,
   X,
@@ -35,33 +38,11 @@ import mixBerry from "@/imports/mixBerry.jpeg";
 import spinach from "@/imports/spinach1.jpeg";
 
 import storefront from "@/imports/storefront10.jpeg";
-import storyPhoto2 from "@/imports/storelogo.jpeg";
-import storyPhoto3 from "@/imports/storeFrontDesk.jpeg";
 
 // Menu photos
-import menuClassicCroissant from "@/imports/classicCroissant2.jpeg";
 import menuPainAuChocolat from "@/imports/painAu.jpeg";
-import menuCinnamonBun from "@/imports/cinnamonBun.jpeg";
-import menuPistachioCroissant from "@/imports/pistachioCroissant.jpeg";
-import menuPistachioChoco from "@/imports/pistachioChoco.jpeg";
-import menuAlmondChoco from "@/imports/almondChocolatine2.jpeg";
 import menuHazelnut from "@/imports/hazelnut1.jpeg";
-import menuBanana from "@/imports/banana.jpeg";
-import menuApplePie from "@/imports/applepie1.jpeg";
-import menuMixBerry from "@/imports/mixBerry.jpeg";
-import menuPeanutButter from "@/imports/peanutButterPainAu1.jpeg";
-import menuEggTart from "@/imports/eggTart.jpeg";
-import menuBeefSpecial from "@/imports/beefSpecial.jpeg";
-import menuBeefParmesan from "@/imports/beefParmesan1.jpeg";
-import menuSpinach from "@/imports/spinach3.jpeg";
-import menuMushroom from "@/imports/mushroom1.jpeg";
-import menuCheddar from "@/imports/cheddar.jpeg";
-import menuTomatoConfit from "@/imports/tomatoconfit2.jpeg";
 import menuCookiesOriginal from "@/imports/cookiesOriginal.jpeg";
-import menuDarkChocoCookies from "@/imports/darkChocoCookies.jpeg";
-
-const BRAND = "#9E8465";
-const BG = "#FFF9F1";
 
 const NAV_LINKS = [
   { label: "Home", id: "home" },
@@ -72,141 +53,13 @@ const NAV_LINKS = [
   { label: "Inquiries", id: "inquiries" },
 ];
 
-const CROISSANT_COLS: { name: string; desc: string; productId: string }[][] = [
-  [
-    { name: "Traditional Croissant", desc: "", productId: "c-01" },
-    { name: "Pain Au Chocolat", desc: "Filled with 52% dark chocolate.", productId: "c-02" },
-    {
-      name: "Cinnamon Bun",
-      desc: "Croissant pastry baked in a muffin tin, rolled in cinnamon sugar and filled with cream cheese.",
-      productId: "c-03",
-    },
-    {
-      name: "Pistachio Almond Croissant",
-      desc: "Twice-baked with pistachio and almond frangipane.",
-      productId: "c-04",
-    },
-    {
-      name: "Pistachio Almond Chocolatine",
-      desc: "Twice-baked dark chocolate, pistachio, and almond frangipane.",
-      productId: "c-05",
-    },
-    {
-      name: "Almond Chocolatine",
-      desc: "Twice baked with dark chocolate and almond frangipane, finished with toasted almond flakes.",
-      productId: "c-06",
-    },
-    {
-      name: "Peanut Butter Pain Au Chocolat",
-      desc: "Twice-baked with housemade salted peanut butter and dark chocolate.",
-      productId: "c-11",
-    },
-  ],
-  [
-    {
-      name: "Hazelnut Pain Suisse",
-      desc: "Our signature pain Suisse, filled with homemade hazelnut chocolate, custard, and hazelnut paste.",
-      productId: "c-07",
-    },
-    {
-      name: "Banana & Cheddar Pain Suisse",
-      desc: "Filled with caramelized banana, custard, and cheddar cheese.",
-      productId: "c-08",
-    },
-    {
-      name: "Apple & Cream Cheese",
-      desc: "Cross-laminated pastry with slow-cooked apple compote and brown sugar.",
-      productId: "c-09",
-    },
-    {
-      name: "Mix Berries Flan",
-      desc: "Filled with berry compote, custard, and crème fromage.",
-      productId: "c-10",
-    },
-    {
-      name: "Egg Tart",
-      desc: "Silky baked custard in a flaky croissant pastry.",
-      productId: "c-12",
-    },
-  ],
-  [
-    {
-      name: "Beef Special",
-      desc: "Filled with beef bacon, béchamel, and parmesan cheese.",
-      productId: "c-13",
-    },
-    {
-      name: "Beef Parmesan",
-      desc: "Twice-baked with smoked beef and parmesan cheese.",
-      productId: "c-14",
-    },
-    {
-      name: "Creamy Spinach",
-      desc: "Filled with spinach, leek, and savoury cream.",
-      productId: "c-16",
-    },
-    {
-      name: "Mushroom & Cheese Escargot",
-      desc: "Slow-roasted mushrooms with garlic, parsley, and cheese.",
-      productId: "c-15",
-    },
-    {
-      name: "Cheddar, Parmesan & Rosemary",
-      desc: "Croissant pastry shaped into a circle, filled with cheddar and parmesan, finished with rosemary.",
-      productId: "c-17",
-    },
-    {
-      name: "Tomato Confit, Basil & Cheese",
-      desc: "Filled with slow-roasted tomato confit, fresh basil, and whipped honey mustard cream cheese.",
-      productId: "c-18",
-    },
-    
-  ],
-];
-
-const COOKIES: { name: string; desc: string; productId: string }[] = [
-  {
-    name: "Original Chocolate Chips with Maldon Salt",
-    desc: "Classic chocolate chip cookie finished with Maldon Sea Salt.",
-    productId: "ck-01",
-  },
-  {
-    name: "Peanut Butter Cookies",
-    desc: "Rich peanut butter cookie.",
-    productId: "ck-02",
-  },
-];
-
-// Menu photos, by product id. Change a photo here.
+// The three items shown on the home page. The full menu is on the Menu page.
 const MENU_PHOTOS: Record<string, string> = {
-  "c-01": menuClassicCroissant,
   "c-02": menuPainAuChocolat,
-  "c-03": menuCinnamonBun,
-  "c-04": menuPistachioCroissant,
-  "c-05": menuPistachioChoco,
-  "c-06": menuAlmondChoco,
   "c-07": menuHazelnut,
-  "c-08": menuBanana,
-  "c-09": menuApplePie,
-  "c-10": menuMixBerry,
-  "c-11": menuPeanutButter,
-  "c-12": menuEggTart,
-  "c-13": menuBeefSpecial,
-  "c-14": menuBeefParmesan,
-  "c-16": menuSpinach,
-  "c-15": menuMushroom,
-  "c-17": menuCheddar,
-  "c-18": menuTomatoConfit,
   "ck-01": menuCookiesOriginal,
-  "ck-02": menuDarkChocoCookies,
 };
-
-// croissants: the first two columns are sweet, the last one is savoury
-const MENU_GROUPS = [
-  { key: "sweet", title: "Sweet", items: [...CROISSANT_COLS[0], ...CROISSANT_COLS[1]] },
-  { key: "savoury", title: "Savoury", items: CROISSANT_COLS[2] },
-  { key: "cookies", title: "Cookies", items: COOKIES },
-];
+const FEATURED = MENU_ITEMS.filter((item) => item.productId in MENU_PHOTOS);
 
 // Pre-order steps
 const ORDER_STEPS = [
@@ -235,36 +88,6 @@ const GALLERY_IMAGES = [
   { id: "5", src: eggTart, alt: "eggTart" },
   { id: "6", src: danish6, alt: "danish6" },
   { id: "7", src: spinach, alt: "spinach" },
-];
-
-// Story section photos. Change, add or remove photos here (placeholders for now).
-// PC shows one next to each part of the story. Phone and tablet show one above each part.
-const STORY_PHOTOS = [
-  { id: "1", src: storefront, alt: "The front door of Blond bakery" },
-  { id: "2", src: storyPhoto2, alt: "Pastries on the shelves at Blond" },
-  { id: "3", src: storyPhoto3, alt: "Blond bakery through the window" },
-];
-
-// Story text, split into three parts. On PC each part sits next to one photo.
-const STORY_PARTS: string[][] = [
-  [
-    "I’ve always been a baking person.",
-    "For as long as I can remember, I’ve loved making things with my hands, especially baking. Most of what I know comes from being a self-taught baker, learning as I went, trying things out, getting things wrong, and trying again. I’ve always loved both sides of it, how something looks, and more importantly, how it tastes.",
-    "Baking has always been my safe place. Something I could come back to through different stages of my life, even when I didn’t really know what I was doing or where I was going.",
-  ],
-  [
-    "After finishing my Master's degree in the UK, I found myself feeling quite clueless about what path I wanted to take. I had studied, graduated, and suddenly had to figure out what came next. But baking was always somewhere in the back of my mind. It had been a childhood dream of mine for a long time, and I think I always knew I wanted to give it a real chance.",
-    "So I decided to take a leap of faith and pursue it.",
-    "I was very lucky to spend some time interning at one of the UK's oldest bakeries, where I got to experience what it was like to work in a real bakery and learn from people who had been doing it for years.",
-    "Eventually, I came back home to Bandung and decided to build my own little bakery.",
-    "That became Blond.",
-  ],
-  [
-    "Every pastry at Blond is special. There is a lot that goes into each one, even the smallest elements you might not notice. We make things by hand, through a long process, and I want that to stay at the heart of Blond.",
-    "I’ve never really liked things that feel artificial or overly made. I want Blond to be as real as it can be, fresh, honest, and thoughtful. I want to make real things, using good ingredients, and give them the time and care they deserve.",
-    "What started with just me has slowly grown to include a small team of dedicated and passionate people working alongside me. We’re still a small team, and most days, you’ll find us all working closely together, doing a little bit of everything to keep Blond going.",
-    "What started as a childhood dream has somehow become this little bakery, shaped by many hands and so much support along the way. We’re still small, and there is still so much to learn and make, but we’re happy to keep growing Blond together, little by little.",
-  ],
 ];
 
 const FAQS = [
@@ -302,10 +125,6 @@ const FAQS = [
   },
 ];
 
-function r(opacity: number) {
-  return `rgba(158,132,101,${opacity})`;
-}
-
 interface HomeProps {
   cartItems: CartItem[];
 }
@@ -315,7 +134,6 @@ export default function Home({ cartItems }: HomeProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [menuTab, setMenuTab] = useState("sweet");
 
   const galleryRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
@@ -381,7 +199,7 @@ export default function Home({ cartItems }: HomeProps) {
           transition: "opacity 0.5s ease",
         }}
       >
-        <nav className="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between" style={{ height: 68 }}>
+        <nav className={`${CONTAINER} flex items-center justify-between`} style={{ height: 68 }}>
           <button
             onClick={() => scrollTo("home")}
             className="flex items-center gap-2 hover:opacity-60 transition-opacity"
@@ -487,7 +305,7 @@ export default function Home({ cartItems }: HomeProps) {
         </div>
 
         {/* Centre — BLOND logo, very large */}
-        <div className="relative flex-1 flex items-center justify-center px-6">
+        <div className="absolute inset-0 flex items-center justify-center px-6 pointer-events-none">
           <ImageWithFallback
             src={blondLogo}
             alt="BLOND"
@@ -512,7 +330,7 @@ export default function Home({ cartItems }: HomeProps) {
         </div>
 
         {/* Bottom bar */}
-        <div className="relative flex flex-col sm:flex-row items-center sm:items-end justify-between gap-5 sm:gap-6 px-6 lg:px-12 pb-8 sm:pb-12">
+        <div className="relative mt-auto flex flex-col sm:flex-row items-center sm:items-end justify-between gap-5 sm:gap-6 px-6 lg:px-12 pb-8 sm:pb-12">
 
           {/* Subtitle */}
           <p
@@ -682,121 +500,56 @@ export default function Home({ cartItems }: HomeProps) {
       </div>
       </section> */}
 
-      {/* ── Story ── */}
+      {/* ── Story (short version, the full story is on its own page) ── */}
       <section
         id="story"
-        className="py-28"
-        style={{
-          backgroundColor: BG,
-          borderTop: `1px solid ${r(0.1)}`,
-        }}
+        className={SECTION}
+        style={{ backgroundColor: BG, borderTop: `1px solid ${r(0.1)}` }}
       >
-        {/* Phone and tablet: heading on top (PC has it in the text column) */}
-        <div className="lg:hidden max-w-7xl mx-auto px-6">
-          <div className="mb-10 md:mb-12">
-            <h2
-              className="font-display text-6xl md:text-7xl leading-tight"
+        <div className={`${CONTAINER} grid grid-cols-1 items-center gap-10 lg:grid-cols-[5fr_6fr] lg:gap-16`}>
+          <div
+            className="aspect-[4/3] overflow-hidden rounded-2xl lg:aspect-[4/5]"
+            style={{ backgroundColor: r(0.08) }}
+          >
+            <img
+              src={storefront}
+              alt="The front door of Blond bakery"
+              loading="lazy"
+              className="h-full w-full object-cover"
+              style={{ filter: "saturate(0.9) brightness(1.03)" }}
+            />
+          </div>
+
+          <div>
+            <p className={EYEBROW} style={{ color: r(0.65) }}>
+              Our story
+            </p>
+            <h2 className="font-display text-3xl leading-tight md:text-4xl" style={{ color: BRAND }}>
+              “{STORY_PARTS[0][0]}”
+            </h2>
+            <p
+              className="mt-5 max-w-lg line-clamp-4 font-sans text-sm font-light leading-relaxed md:text-[15px]"
+              style={{ color: r(0.9) }}
+            >
+              {STORY_PARTS[0][1]}
+            </p>
+            <button
+              onClick={() => navigate("/story")}
+              className="mt-7 font-sans text-sm underline underline-offset-[6px] transition-opacity hover:opacity-60"
               style={{ color: BRAND }}
             >
-              Story
-            </h2>
-            <div className="mt-7 w-16 h-px" style={{ backgroundColor: r(0.35) }} />
+              Read the full story
+            </button>
           </div>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 space-y-12 lg:space-y-28">
-          {STORY_PARTS.map((paragraphs, i) => {
-            const photo = STORY_PHOTOS[i % STORY_PHOTOS.length];
-            const photoRight = i % 2 === 1;
-
-            return (
-              <div
-                key={i}
-                className={`grid grid-cols-1 gap-10 lg:gap-16 xl:gap-24 items-center ${
-                  photoRight ? "lg:grid-cols-[7fr_5fr]" : "lg:grid-cols-[5fr_7fr]"
-                }`}
-              >
-                {/* Phone and tablet: photo above the text */}
-                <div
-                  className="lg:hidden overflow-hidden rounded-2xl aspect-[4/3] md:aspect-[16/9]"
-                  style={{ backgroundColor: r(0.08) }}
-                >
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    loading="lazy"
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                    style={{ filter: "saturate(0.85) brightness(1.03)" }}
-                  />
-                </div>
-
-                {/* Photo, PC only */}
-                <div className={`hidden lg:block ${photoRight ? "lg:order-2" : ""}`}>
-                  <div className="relative">
-                    
-                    <div
-                      className="relative overflow-hidden rounded-2xl aspect-[4/5]"
-                      style={{ backgroundColor: r(0.08) }}
-                    >
-                      <img
-                        src={photo.src}
-                        alt={photo.alt}
-                        loading="lazy"
-                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                        style={{ filter: "saturate(0.8) brightness(1.05)" }}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Text */}
-                <div className={photoRight ? "lg:order-1" : ""}>
-                  {/* PC: heading above the first part of the story */}
-                  {i === 0 && (
-                    <div className="hidden lg:block mb-12">
-                      <h2
-                        className="font-display text-7xl leading-[0.95]"
-                        style={{ color: BRAND }}
-                      >
-                        Story
-                      </h2>
-                      <div className="mt-7 w-16 h-px" style={{ backgroundColor: r(0.35) }} />
-                    </div>
-                  )}
-
-                  <div
-                    className="space-y-6 md:space-y-7 leading-relaxed font-sans font-light text-sm md:text-[15px] text-justify"
-                    style={{ color: r(0.9) }}
-                  >
-                    {paragraphs.map((text, j) => (
-                      <p key={j}>{text}</p>
-                    ))}
-
-                    {i === STORY_PARTS.length - 1 && (
-                      <div className="pt-4">
-                        <p
-                          className="text-sm md:text-base text-left"
-                          style={{
-                            fontFamily: '"Times New Roman", Times, serif',
-                            fontWeight: 400,
-                            color: BRAND,
-                          }}
-                        >
-                          — Addina
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
         </div>
       </section>
 
-      {/* ── Menu ── */}
-      <section id="menu" className="py-28 relative overflow-hidden" style={{ backgroundColor: BG, borderTop: `1px solid ${r(0.1)}` }}>
-
+      {/* ── Menu (three favourites, the full menu is on its own page) ── */}
+      <section
+        id="menu"
+        className={`${SECTION} relative overflow-hidden`}
+        style={{ backgroundColor: DEEP, borderTop: `1px solid ${r(0.1)}` }}
+      >
         {/* Croissant background */}
         <img
           src={croissantIcon}
@@ -811,111 +564,47 @@ export default function Home({ cartItems }: HomeProps) {
             transform: "rotate(-12deg)",
           }}
         />
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-          <div
-            className="mb-14 grid grid-cols-1 md:grid-cols-2 gap-6 items-end pb-10 border-b"
-            style={{ borderColor: r(0.15) }}
-          >
+        <div className={`${CONTAINER} relative z-10`}>
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="font-display text-6xl md:text-7xl leading-tight" style={{ color: BRAND }}>
+              <p className={EYEBROW} style={{ color: r(0.65) }}>
+                This month
+              </p>
+              <h2 className={H2} style={{ color: BRAND }}>
                 Our Menu
               </h2>
             </div>
-            <p className="leading-relaxed font-sans md:text-right" style={{ color: r(0.85) }}>
-              Here’s what we’re making this month
-
-            </p>
+            <button
+              onClick={() => navigate("/menu")}
+              className="font-sans text-sm underline underline-offset-[6px] transition-opacity hover:opacity-60"
+              style={{ color: BRAND }}
+            >
+              See everything
+            </button>
           </div>
 
-          {/* Phone: tabs and thumbnails */}
-          <div className="sm:hidden">
-            {/* Tabs */}
-            <div className="flex flex-wrap gap-3 mb-10">
-              {MENU_GROUPS.map((g) => (
-                <button
-                  key={g.key}
-                  type="button"
-                  onClick={() => setMenuTab(g.key)}
-                  className="px-6 py-2.5 rounded-full border font-sans text-sm transition-colors"
-                  style={
-                    menuTab === g.key
-                      ? { backgroundColor: BRAND, color: BG, borderColor: BRAND }
-                      : { color: BRAND, borderColor: r(0.4) }
-                  }
-                >
-                  {g.title} <span className="opacity-70 ml-1">{g.items.length}</span>
-                </button>
-              ))}
-            </div>
-
-            {/* Items */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-14">
-              {MENU_GROUPS.find((g) => g.key === menuTab)?.items.map((item) => (
-                <div key={item.name} className="flex gap-5 py-5 border-b" style={{ borderColor: r(0.12) }}>
-                  <img
-                    src={MENU_PHOTOS[item.productId]}
-                    alt={item.name}
-                    className="w-24 h-24 md:w-28 md:h-28 rounded-2xl object-cover flex-shrink-0"
-                  />
-                  <div className="flex-1 min-w-0 self-center">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <p className="text-base font-sans font-medium leading-snug" style={{ color: BRAND }}>
-                        {item.name}
-                      </p>
-                      <span
-                        className="text-sm font-serif font-medium whitespace-nowrap"
-                        style={{ color: BRAND, fontFamily: '"Times New Roman", Times, serif' }}
-                      >
-                        {(PRODUCTS.find((p) => p.id === item.productId)?.price ?? 0) / 1000}k
-                      </span>
-                    </div>
-                    {item.desc && (
-                      <p className="text-sm font-sans font-light mt-1 leading-relaxed" style={{ color: r(0.82) }}>
-                        {item.desc}
-                      </p>
-                    )}
-                  </div>
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:gap-8">
+            {FEATURED.map((item) => (
+              <div key={item.productId}>
+                <div className="mb-4 aspect-[3/2] overflow-hidden rounded-2xl sm:aspect-[4/5]">
+                  <img src={MENU_PHOTOS[item.productId]} alt={item.name} className="h-full w-full object-cover" />
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Tablet and PC: swipe rows */}
-          <div className="hidden sm:block">
-            {MENU_GROUPS.map((g) => (
-              <div key={g.key} className="mb-16 last:mb-0">
-                <div className="flex items-baseline justify-between gap-4 mb-6">
-                  <h3 className="font-display text-4xl md:text-5xl" style={{ color: BRAND }}>{g.title}</h3>
-                  <span className="text-sm font-sans whitespace-nowrap" style={{ color: r(0.6) }}>
-                    {g.items.length} items
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="font-sans text-base font-medium leading-snug" style={{ color: BRAND }}>
+                    {item.name}
+                  </p>
+                  <span
+                    className="whitespace-nowrap font-serif text-sm font-medium"
+                    style={{ color: BRAND, fontFamily: '"Times New Roman", Times, serif' }}
+                  >
+                    {(PRODUCTS.find((p) => p.id === item.productId)?.price ?? 0) / 1000}k
                   </span>
                 </div>
-
-                <div className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-pl-6 lg:scroll-pl-12 pb-4 -mx-6 px-6 lg:-mx-12 lg:px-12">
-                  {g.items.map((item) => (
-                    <div key={item.name} className="snap-start flex-shrink-0 w-[72%] sm:w-[44%] lg:w-[26%]">
-                      <div className="aspect-[4/5] rounded-2xl overflow-hidden mb-4">
-                        <img src={MENU_PHOTOS[item.productId]} alt={item.name} className="w-full h-full object-cover" />
-                      </div>
-                      <div className="flex items-baseline justify-between gap-3">
-                        <p className="text-base font-sans font-medium leading-snug" style={{ color: BRAND }}>
-                          {item.name}
-                        </p>
-                        <span
-                          className="text-sm font-serif font-medium whitespace-nowrap"
-                          style={{ color: BRAND, fontFamily: '"Times New Roman", Times, serif' }}
-                        >
-                          {(PRODUCTS.find((p) => p.id === item.productId)?.price ?? 0) / 1000}k
-                        </span>
-                      </div>
-                      {item.desc && (
-                        <p className="text-sm font-sans font-light mt-1 leading-relaxed line-clamp-3" style={{ color: r(0.82) }}>
-                          {item.desc}
-                        </p>
-                      )}
-                    </div>
-                  ))}
-                </div>
+                {item.desc && (
+                  <p className="mt-1 line-clamp-3 font-sans text-sm font-light leading-relaxed" style={{ color: r(0.82) }}>
+                    {item.desc}
+                  </p>
+                )}
               </div>
             ))}
           </div>
@@ -923,19 +612,16 @@ export default function Home({ cartItems }: HomeProps) {
       </section>
 
       {/* ── Order ── */}
-      <section id="order" className="py-28 relative overflow-hidden" style={{ backgroundColor: BRAND }}>
+      <section id="order" className={`${SECTION} relative overflow-hidden`} style={{ backgroundColor: BRAND }}>
         
-        <div className="relative max-w-6xl mx-auto px-6 lg:px-12 text-center">
+        <div className={`relative ${CONTAINER}`}>
 
-          <h2
-            className="text-5xl md:text-7xl mb-10 leading-tight"
-            style={{ fontFamily: "'Nunito', system-ui, sans-serif", fontWeight: 700, color: BG }}
-          >
+          <h2 className={`${H2} mb-8`} style={{ color: BG }}>
             Pre-order<br />
-            <em style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Available</em>
+            <em>Available</em>
           </h2>
 
-          <p className="max-w-xl mx-auto mb-14 leading-relaxed font-sans font-light" style={{ color: `rgba(255,249,241,0.85)` }}>
+          <p className="max-w-xl mb-14 leading-relaxed font-sans font-light" style={{ color: `rgba(255,249,241,0.85)` }}>
             Reserve your favourite pastries ahead of time, so you can simply come by, pick them up and skip the queue.
           </p>
 
@@ -943,7 +629,7 @@ export default function Home({ cartItems }: HomeProps) {
             {ORDER_STEPS.map((step, i) => (
               <div
                 key={step.n}
-                className={`md:px-10 ${i > 0 ? "md:border-l" : ""}`}
+                className={i === 0 ? "md:pr-10" : "md:px-10 md:border-l"}
                 style={{ borderColor: `rgba(255,249,241,0.25)` }}
               >
                 <div className="font-display text-3xl mb-3" style={{ color: `rgba(255,249,241,0.55)` }}>
@@ -992,11 +678,11 @@ export default function Home({ cartItems }: HomeProps) {
       </section>
 
       {/* ── Address ── */}
-      <section id="address" className="py-28 relative overflow-hidden" style={{ backgroundColor: BG, borderTop: `1px solid ${r(0.1)}` }}>
+      <section id="address" className={`${SECTION} relative overflow-hidden`} style={{ backgroundColor: BG, borderTop: `1px solid ${r(0.1)}` }}>
 
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+        <div className={CONTAINER}>
           <div className="mb-16">
-            <h2 className="font-display text-6xl md:text-7xl" style={{ color: BRAND }}>
+            <h2 className={H2} style={{ color: BRAND }}>
               Coming To Our Bakery
             </h2>
           </div>
@@ -1082,7 +768,7 @@ export default function Home({ cartItems }: HomeProps) {
       </section>
 
       {/* ── FAQ ── */}
-      <section id="faq" className="py-28 relative overflow-hidden" style={{ backgroundColor: BG }}>
+      <section id="faq" className={`${SECTION} relative overflow-hidden`} style={{ backgroundColor: DEEP }}>
 
       {/* Croissant background */}
       <img
@@ -1099,8 +785,8 @@ export default function Home({ cartItems }: HomeProps) {
         }}
       />
 
-        <div className="relative max-w-6xl mx-auto px-6 lg:px-12">
-          <h2 className="font-display text-6xl md:text-7xl mb-12" style={{ color: BRAND }}>FAQ</h2>
+        <div className={`relative ${CONTAINER}`}>
+          <h2 className={`${H2} mb-12`} style={{ color: BRAND }}>FAQ</h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
             {FAQS.map((faq, i) => (
@@ -1164,10 +850,10 @@ export default function Home({ cartItems }: HomeProps) {
       {/* Inquiries */}
       <section
         id="inquiries"
-        className="px-6 py-28 sm:py-36 md:py-44"
+        className={SECTION}
         style={{ backgroundColor: BG }}
       >
-        <div className="mx-auto max-w-5xl text-center">
+        <div className={`${CONTAINER} text-center`}>
 
           <div
             className="mb-6 text-xs font-bold uppercase tracking-[0.3em] font-sans"
@@ -1177,7 +863,7 @@ export default function Home({ cartItems }: HomeProps) {
           </div>
 
           <h2
-            className="font-display text-5xl leading-[0.95] sm:text-6xl md:text-7xl lg:text-8xl"
+            className={H2}
             style={{ color: BRAND }}
           >
             We'd love to<br className="hidden sm:block" /> hear from you.
@@ -1205,7 +891,7 @@ export default function Home({ cartItems }: HomeProps) {
 
       {/* ── Footer ── */}
         <footer style={{ backgroundColor: BRAND }}>
-          <div className="max-w-5xl mx-auto px-6 lg:px-12 py-14 md:py-16 text-center">
+          <div className={`${CONTAINER} py-14 md:py-16 text-center`}>
 
             {/* Logo */}
             <ImageWithFallback

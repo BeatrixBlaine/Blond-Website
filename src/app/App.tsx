@@ -2,6 +2,8 @@
 import { Routes, Route } from "react-router-dom";
 import Home from "@/pages/Home";
 import Cart, { CartItem } from "@/pages/Cart";
+import Story from "@/pages/Story";
+import Menu from "@/pages/Menu";
 
 export default function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
@@ -47,6 +49,8 @@ export default function App() {
         path="/"
         element={<Home cartItems={cartItems} />}
       />
+      <Route path="/story" element={<Story />} />
+      <Route path="/menu" element={<Menu />} />
       <Route
         path="/cart"
         element={
