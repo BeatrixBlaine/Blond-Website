@@ -10,7 +10,6 @@ import {
   Menu,
   X,
   MapPin,
-  Clock,
   Plus,
   Minus,
   ExternalLink,
@@ -678,19 +677,19 @@ export default function Home({ cartItems }: HomeProps) {
       </section>
 
       {/* ── Address ── */}
-      <section id="address" className={`${SECTION} relative overflow-hidden`} style={{ backgroundColor: BG, borderTop: `1px solid ${r(0.1)}` }}>
-
+      <section id="address" className={SECTION} style={{ backgroundColor: BG, borderTop: `1px solid ${r(0.1)}` }}>
         <div className={CONTAINER}>
-          <div className="mb-16">
+          <div className="mb-12 md:mb-16">
+            <p className={EYEBROW} style={{ color: BRAND, opacity: 0.8 }}>Visit us</p>
             <h2 className={H2} style={{ color: BRAND }}>
               Coming To Our Bakery
             </h2>
           </div>
 
-          <div className="relative">
+          <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
             {/* Map */}
             <div
-              className="rounded-2xl h-72 lg:h-[560px] overflow-hidden border"
+              className="rounded-2xl h-72 lg:h-auto lg:min-h-[520px] overflow-hidden border"
               style={{ borderColor: r(0.15), backgroundColor: r(0.06) }}
             >
               <iframe
@@ -698,36 +697,31 @@ export default function Home({ cartItems }: HomeProps) {
                 src="https://maps.google.com/maps?q=BLOND+Bakery&output=embed"
                 width="100%"
                 height="100%"
-                style={{ border: 0 }}
+                style={{ border: 0, minHeight: "100%" }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
 
-            {/* Details card: over the map on PC, below it on phone and tablet */}
-            <div
-              className="lg:absolute lg:left-10 lg:top-1/2 lg:-translate-y-1/2 lg:w-[400px] mt-6 lg:mt-0 rounded-2xl p-7 md:p-9 border shadow-[0_20px_60px_-20px_rgba(158,132,101,0.45)]"
-              style={{ backgroundColor: BG, borderColor: r(0.15) }}
-            >
-              <div className="flex items-center gap-3 mb-5">
-                <Clock size={18} style={{ color: BRAND }} />
-                <h3 className="font-display text-2xl" style={{ color: BRAND }}>Opening Hours</h3>
-              </div>
-              <div className="mb-8">
+            {/* Details card */}
+            <div className="rounded-2xl p-7 md:p-11" style={{ backgroundColor: BRAND, color: BG }}>
+              <h3 className="font-display text-2xl md:text-3xl mb-4">Opening hours</h3>
+              <div className="mb-9">
                 {[
                   { day: "Wednesday – Friday", hours: "7:30 am – 4:00 pm" },
                   { day: "Saturday – Sunday", hours: "7:00 am – 5:00 pm" },
                   { day: "Monday – Tuesday", hours: "Closed" },
                 ].map(({ day, hours }) => (
-                  <div key={day} className="flex justify-between gap-4 py-4 border-b" style={{ borderColor: r(0.12) }}>
-                    <span className="font-sans" style={{ color: r(0.85) }}>{day}</span>
+                  <div
+                    key={day}
+                    className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-4 border-b font-sans"
+                    style={{ borderColor: "rgba(255,249,241,0.25)" }}
+                  >
+                    <span>{day}</span>
                     <span
-                      className="font-sans whitespace-nowrap"
-                      style={{
-                        color: hours === "Closed" ? r(0.3) : BRAND,
-                        fontStyle: hours === "Closed" ? "italic" : "normal",
-                      }}
+                      className="whitespace-nowrap"
+                      style={{ opacity: hours === "Closed" ? 0.6 : 1, fontStyle: hours === "Closed" ? "italic" : "normal" }}
                     >
                       {hours}
                     </span>
@@ -735,32 +729,23 @@ export default function Home({ cartItems }: HomeProps) {
                 ))}
               </div>
 
-              <div className="flex items-center gap-3 mb-5">
-                <MapPin size={18} style={{ color: BRAND }} />
-                <h3 className="font-display text-2xl" style={{ color: BRAND }}>Location</h3>
-              </div>
-              <p className="font-sans font-light leading-relaxed mb-6" style={{ color: r(0.88) }}>
-                A small spot worth the trip. Check our Instagram for any
-                temporary closures or special pop-up hours before you visit.
+              <h3 className="font-display text-2xl md:text-3xl mb-4">Location</h3>
+              <p className="font-sans font-light leading-relaxed mb-2" style={{ color: BG }}>
+                Imam Bonjol no. 27, Bandung.
+              </p>
+              <p className="font-sans font-light leading-relaxed mb-8" style={{ color: "rgba(255,249,241,0.85)" }}>
+                Check our Instagram for any temporary closures or special pop-up hours before you visit.
               </p>
               <a
                 href="https://maps.app.goo.gl/tWgSh2jF9pGRYdAt5"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex rounded items-center gap-2 border px-6 py-3 text-sm tracking-[0.12em] uppercase transition-all duration-300 font-sans"
-                style={{ borderColor: BRAND, color: BRAND }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.backgroundColor = BRAND;
-                  (e.currentTarget as HTMLElement).style.color = BG;
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.backgroundColor = "transparent";
-                  (e.currentTarget as HTMLElement).style.color = BRAND;
-                }}
+                className="inline-flex rounded items-center gap-2 border px-6 py-3 text-sm tracking-[0.12em] uppercase transition-all duration-300 font-sans hover:bg-[#FFF9F1] hover:text-[#9E8465]"
+                style={{ borderColor: BG, color: BG }}
               >
                 <MapPin size={14} />
                 Get Directions
-                <ExternalLink size={12} style={{ opacity: 0.5 }} />
+                <ExternalLink size={12} style={{ opacity: 0.6 }} />
               </a>
             </div>
           </div>

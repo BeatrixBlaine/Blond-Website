@@ -771,8 +771,8 @@ export default function Cart({
                   </div>
                 </div>
 
-                <p className="my-6 font-sans text-sm font-light leading-relaxed" style={{ color: r(0.78) }}>
-                  <span style={{ fontWeight: 600, color: BRAND }}>A little note before you order: </span>
+                <p className="my-6 font-sans text-sm font-light leading-relaxed text-justify" style={{ color: r(0.78) }}>
+                  <span style={{ fontWeight: 600, color: BRAND }}>A little note before you order ♡: </span>
                   <br></br> 
 A 10% tax is already included in the total. We kindly ask that pre-orders be placed at least one day in advance (H-1). All orders are subject to availability, and we'll send you a little confirmation message once your order is received.
 Thank you for letting us be part of your day! 🥐
