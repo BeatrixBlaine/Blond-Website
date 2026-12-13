@@ -566,7 +566,7 @@ export default function Home({ cartItems }: HomeProps) {
         <div className={`${CONTAINER} relative z-10`}>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className={EYEBROW} style={{ color: r(0.65) }}>
+              <p className={`${EYEBROW} !font-sans`} style={{ color: r(0.65) }}>
                 This month
               </p>
               <h2 className={H2} style={{ color: BRAND }}>
@@ -680,7 +680,7 @@ export default function Home({ cartItems }: HomeProps) {
       <section id="address" className={SECTION} style={{ backgroundColor: BG, borderTop: `1px solid ${r(0.1)}` }}>
         <div className={CONTAINER}>
           <div className="mb-12 md:mb-16">
-            <p className={EYEBROW} style={{ color: BRAND, opacity: 0.8 }}>Visit us</p>
+            <p className={`${EYEBROW} !font-sans`} style={{ color: BRAND, opacity: 0.8 }}>Visit us</p>
             <h2 className={H2} style={{ color: BRAND }}>
               Coming To Our Bakery
             </h2>

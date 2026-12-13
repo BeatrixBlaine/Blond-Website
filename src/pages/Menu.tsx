@@ -92,7 +92,7 @@ export default function Menu() {
               ))}
 
               <div className="mt-12 rounded-2xl p-8" style={{ backgroundColor: BRAND, color: BG }}>
-                <p className="mb-3 text-xs uppercase tracking-[0.28em] font-sans" style={{ color: "rgba(255,249,241,0.75)" }}>
+                <p className="mb-3 text-xs uppercase tracking-[0.28em] !font-sans" style={{ color: "rgba(255,249,241,0.75)" }}>
                   Pre-order
                 </p>
                 <p className="mb-6 font-display text-2xl leading-snug">Reserve your favourites and skip the queue.</p>
