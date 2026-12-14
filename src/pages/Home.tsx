@@ -48,6 +48,7 @@ const NAV_LINKS = [
   { label: "Our Story", id: "story" },
   { label: "Our Menu", id: "menu" },
   { label: "Pre-Order", id: "order" },
+  { label: "Visit Us", id: "address" },
   { label: "FAQ", id: "faq" },
   { label: "Inquiries", id: "inquiries" },
 ];
@@ -740,8 +741,7 @@ export default function Home({ cartItems }: HomeProps) {
                 href="https://maps.app.goo.gl/tWgSh2jF9pGRYdAt5"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex rounded items-center gap-2 border px-6 py-3 text-sm tracking-[0.12em] uppercase transition-all duration-300 font-sans hover:bg-[#FFF9F1] hover:text-[#9E8465]"
-                style={{ borderColor: BG, color: BG }}
+                className="inline-flex rounded items-center gap-2 border px-6 py-3 text-sm tracking-[0.12em] uppercase transition-all duration-300 font-sans border-[#FFF9F1] text-[#FFF9F1] hover:bg-[#FFF9F1] hover:text-[#9E8465]"
               >
                 <MapPin size={14} />
                 Get Directions

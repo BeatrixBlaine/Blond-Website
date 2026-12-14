@@ -34,7 +34,7 @@ export default function Story() {
       <section className="pt-32 pb-6 md:pt-40">
         <div className={CONTAINER}>
           <h1 className="font-display text-6xl md:text-8xl leading-none" style={{ color: BRAND }}>
-            Story
+            Our Story
           </h1>
           <p className="mt-6 max-w-2xl font-display italic text-2xl md:text-3xl leading-snug" style={{ color: BRAND }}>
             “{STORY_PARTS[0][0]}”
@@ -103,7 +103,7 @@ export default function Story() {
       <section style={{ backgroundColor: BRAND }}>
         <div className={`${CONTAINER} flex flex-col gap-6 py-16 sm:flex-row sm:items-center sm:justify-between`}>
           <h2 className="font-display text-3xl md:text-4xl" style={{ color: BG }}>
-            Come and taste it.
+            See what's baking.
           </h2>
           <button
             onClick={() => navigate("/menu")}
