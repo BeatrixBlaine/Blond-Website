@@ -520,7 +520,7 @@ export default function Home({ cartItems }: HomeProps) {
           </div>
 
           <div>
-            <p className={EYEBROW} style={{ color: r(0.65) }}>
+            <p className={`${EYEBROW} !font-sans`} style={{ color: r(0.65) }}>
               Our story
             </p>
             <h2 className="font-display text-3xl leading-tight md:text-4xl" style={{ color: BRAND }}>
