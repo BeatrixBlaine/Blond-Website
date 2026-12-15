@@ -76,7 +76,7 @@ export default function Story() {
                     Chapter {i + 1}
                   </p>
                   <div
-                    className="space-y-5 text-left font-sans text-sm font-light leading-relaxed md:text-[15px] md:leading-[1.8]"
+                    className="space-y-5 text-justify font-sans text-sm font-light leading-relaxed md:text-[15px] md:leading-[1.8]"
                     style={{ color: r(0.9) }}
                   >
                     {body.map((text, j) => (

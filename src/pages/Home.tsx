@@ -528,7 +528,7 @@ export default function Home({ cartItems }: HomeProps) {
               “{STORY_PARTS[0][0]}”
             </h2>
             <p
-              className="mt-5 max-w-lg line-clamp-4 font-sans text-sm font-light leading-relaxed md:text-[15px]"
+              className="mt-5 max-w-lg line-clamp-4 font-sans text-justify text-sm font-light leading-relaxed md:text-[15px]"
               style={{ color: r(0.9) }}
             >
               {STORY_PARTS[0][1]}
