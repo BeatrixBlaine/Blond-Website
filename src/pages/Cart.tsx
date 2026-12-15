@@ -1,5 +1,5 @@
 import { Fragment, useState, useEffect, useRef } from "react";
-import { Plus, Minus, Trash2, ExternalLink, ShoppingBag, Check } from "lucide-react";
+import { Plus, Minus, Trash2, ExternalLink, ShoppingBag, Check, X } from "lucide-react";
 import { Product, PRODUCTS } from "@/data/products";
 import { MENU_GROUPS, MENU_ITEMS, MenuItem } from "@/data/menu";
 import { BRAND, BG, DEEP, CONTAINER, r } from "@/lib/theme";
@@ -24,6 +24,27 @@ import pistachioChoco from "@/imports/pistachioChoco-edited.jpg";
 import peanutButterPainAu from "@/imports/peanutButterPainAu1-edited.jpg";
 import cinnamonBun from "@/imports/cinnamonBun-edited.jpg";
 import pistachioCroissant from "@/imports/pistachioCroissant-edited.jpg";
+// full size photos, only downloaded when a customer opens the large view
+import classicCroissantLarge from "@/imports/classicCroissant2.jpeg";
+import painAuChocolatLarge from "@/imports/painAu.jpeg";
+import beefSpecialLarge from "@/imports/beefSpecial.jpeg";
+import spinachLarge from "@/imports/spinach3.jpeg";
+import hazelnutPainSuisseLarge from "@/imports/hazelnut1.jpeg";
+import eggTartLarge from "@/imports/eggTart.jpeg";
+import bananaCheddarPainSuisseLarge from "@/imports/banana.jpeg";
+import applePieLarge from "@/imports/applepie2.jpeg";
+import tomatoConfitLarge from "@/imports/tomatoconfit2.jpeg";
+import mixBerryLarge from "@/imports/mixBerry.jpeg";
+import almondChocoLarge from "@/imports/almondChocolatine2.jpeg";
+import mushroomLarge from "@/imports/mushroom1.jpeg";
+import cheddarLarge from "@/imports/cheddar.jpeg";
+import darkChocoCookiesLarge from "@/imports/darkChocoCookies.jpeg";
+import beefParmesanLarge from "@/imports/beefParmesan1.jpeg";
+import cookiesOriginalLarge from "@/imports/cookiesOriginal.jpeg";
+import pistachioChocoLarge from "@/imports/pistachioChoco.jpeg";
+import peanutButterPainAuLarge from "@/imports/peanutButterPainAu1.jpeg";
+import cinnamonBunLarge from "@/imports/cinnamonBun.jpeg";
+import pistachioCroissantLarge from "@/imports/pistachioCroissant.jpeg";
 
 const PACKAGING_PRICE = 10000; // paper bag or box, same price
 
@@ -51,6 +72,31 @@ const PHOTOS: Record<string, string> = {
   "ck-02": darkChocoCookies,
 };
 
+// Large version of each photo, shown when a customer taps or clicks a photo
+const LARGE_PHOTOS: Record<string, string> = {
+  "c-01": classicCroissantLarge,
+  "c-02": painAuChocolatLarge,
+  "c-03": cinnamonBunLarge,
+  "c-04": pistachioCroissantLarge,
+  "c-05": pistachioChocoLarge,
+  "c-06": almondChocoLarge,
+  "c-07": hazelnutPainSuisseLarge,
+  "c-08": bananaCheddarPainSuisseLarge,
+  "c-09": applePieLarge,
+  "c-10": mixBerryLarge,
+  "c-11": peanutButterPainAuLarge,
+  "c-12": eggTartLarge,
+  "c-13": beefSpecialLarge,
+  "c-14": beefParmesanLarge,
+  "c-15": mushroomLarge,
+  "c-16": spinachLarge,
+  "c-17": cheddarLarge,
+  "c-18": tomatoConfitLarge,
+  "ck-01": cookiesOriginalLarge,
+  "ck-02": darkChocoCookiesLarge,
+};
+
+
 interface MenuRowProps {
   item: MenuItem;
   price: number;
@@ -59,22 +105,40 @@ interface MenuRowProps {
   onAdd: (productId: string) => void;
   onIncrease: (productId: string) => void;
   onDecrease: (productId: string) => void;
+  onZoom: (productId: string) => void;
 }
 
 // one menu item as a row: photo, name, description, price and the Add button
-function MenuRow({ item, price, quantity, added, onAdd, onIncrease, onDecrease }: MenuRowProps) {
+function MenuRow({ item, price, quantity, added, onAdd, onIncrease, onDecrease, onZoom }: MenuRowProps) {
   const photo = PHOTOS[item.productId];
 
   return (
     <div
-      className="grid grid-cols-[56px_1fr_auto] items-center gap-x-4 gap-y-2 border-b py-4 sm:grid-cols-[64px_1fr_auto_auto]"
+      className="grid grid-cols-[84px_1fr_auto] items-center gap-x-4 gap-y-2 border-b py-4 sm:grid-cols-[84px_1fr_auto_auto]"
       style={{ borderColor: r(0.16) }}
     >
-      <div
-        className="col-start-1 row-span-2 row-start-1 h-14 w-14 self-start overflow-hidden rounded-xl sm:row-span-1 sm:h-16 sm:w-16 sm:self-center"
-        style={{ backgroundColor: r(0.08) }}
-      >
-        {photo && <img src={photo} alt={item.name} loading="lazy" className="h-full w-full object-cover" />}
+      {/* Photo: tap or click opens the large view; on a mouse, hovering shows a preview */}
+      <div className="group relative col-start-1 row-span-2 row-start-1 self-start sm:row-span-1 sm:self-center">
+        <button
+          type="button"
+          onClick={() => onZoom(item.productId)}
+          aria-label={`View a larger photo of ${item.name}`}
+          className="block h-[84px] w-[84px] cursor-zoom-in overflow-hidden rounded-xl transition-transform duration-300 group-hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E8465]"
+          style={{ backgroundColor: r(0.08) }}
+        >
+          {photo && <img src={photo} alt="" loading="lazy" className="h-full w-full object-cover" />}
+        </button>
+        {photo && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-full top-1/2 z-30 ml-4 hidden w-64 -translate-y-1/2 rounded-2xl bg-white p-2 shadow-[0_24px_50px_-12px_rgba(60,40,20,0.45)] group-hover:block"
+          >
+            <img src={photo} alt="" className="aspect-square w-full rounded-xl object-cover" />
+            <span className="block px-1.5 pb-1 pt-2 font-sans text-sm font-medium" style={{ color: BRAND }}>
+              {item.name}
+            </span>
+          </div>
+        )}
       </div>
 
       <div className="col-start-2 row-start-1 min-w-0">
@@ -126,6 +190,127 @@ function MenuRow({ item, price, quantity, added, onAdd, onIncrease, onDecrease }
             {added ? "✓" : "Add"}
           </button>
         )}
+      </div>
+    </div>
+  );
+}
+
+interface PhotoLightboxProps {
+  item: MenuItem;
+  price: number;
+  quantity: number;
+  onClose: () => void;
+  onAdd: (productId: string) => void;
+  onIncrease: (productId: string) => void;
+  onDecrease: (productId: string) => void;
+}
+
+// large view of one pastry: big photo, full description, price and the Add button
+function PhotoLightbox({ item, price, quantity, onClose, onAdd, onIncrease, onDecrease }: PhotoLightboxProps) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const actionRef = useRef<HTMLDivElement>(null);
+  const firstRender = useRef(true);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onCloseRef.current();
+    };
+    document.addEventListener("keydown", onKey);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden"; // the page behind does not scroll
+    closeRef.current?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
+
+  // Add button and quantity buttons swap places, so keep keyboard focus inside the dialog
+  const inBag = quantity > 0;
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    actionRef.current?.querySelector("button")?.focus();
+  }, [inBag]);
+
+  const photo = LARGE_PHOTOS[item.productId] ?? PHOTOS[item.productId];
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[rgba(40,28,16,0.72)] p-4 sm:p-6"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={item.name}
+        className="relative grid max-h-[92dvh] w-full max-w-[880px] overflow-auto rounded-3xl md:grid-cols-[1.1fr_1fr]"
+        style={{ backgroundColor: BG }}
+      >
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full transition-opacity hover:opacity-80"
+          style={{ backgroundColor: "rgba(255,249,241,0.92)", color: BRAND }}
+        >
+          <X size={18} />
+        </button>
+
+        {photo && (
+          <img src={photo} alt={item.name} className="aspect-square w-full object-cover md:aspect-auto md:h-full md:min-h-[460px]" />
+        )}
+
+        <div className="flex flex-col justify-center gap-3 p-6 md:p-10">
+          <h3 className="font-display text-3xl leading-tight md:text-4xl" style={{ color: BRAND }}>
+            {item.name}
+          </h3>
+          {item.desc && (
+            <p className="text-lg leading-relaxed" style={{ color: r(0.85) }}>
+              {item.desc}
+            </p>
+          )}
+          <p className="text-lg font-medium" style={{ color: BRAND }}>
+            {(price / 1000).toFixed(0)}k
+          </p>
+
+          <div className="mt-2" ref={actionRef}>
+            {quantity > 0 ? (
+              <div className="inline-flex items-center rounded-full border border-[#9E8465] text-[#9E8465]">
+                <button
+                  onClick={() => onDecrease(item.productId)}
+                  className="flex h-10 w-11 items-center justify-center rounded-l-full transition-colors duration-300 hover:bg-[#9E8465] hover:text-[#FFF9F1]"
+                  aria-label={`Remove one ${item.name}`}
+                >
+                  <Minus size={14} />
+                </button>
+                <span className="min-w-8 text-center font-sans text-sm">{quantity}</span>
+                <button
+                  onClick={() => onIncrease(item.productId)}
+                  className="flex h-10 w-11 items-center justify-center rounded-r-full transition-colors duration-300 hover:bg-[#9E8465] hover:text-[#FFF9F1]"
+                  aria-label={`Add one more ${item.name}`}
+                >
+                  <Plus size={14} />
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={() => onAdd(item.productId)}
+                className="rounded-full px-8 py-2.5 font-sans text-xs uppercase tracking-[0.15em] transition-opacity hover:opacity-85"
+                style={{ backgroundColor: BRAND, color: BG }}
+              >
+                Add to bag
+              </button>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -219,6 +404,7 @@ export default function Cart({
 
   // Adding Order state
   const [addedProductId, setAddedProductId] = useState<string | null>(null);
+  const [zoomId, setZoomId] = useState<string | null>(null); // pastry shown in the large photo view
 
   const orderSectionRef = useRef<HTMLElement>(null); // step 2, where the floating bag button scrolls to
   const notificationTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -601,6 +787,7 @@ export default function Cart({
                     onAdd={handleAddItem}
                     onIncrease={onIncreaseQuantity}
                     onDecrease={onDecreaseQuantity}
+                    onZoom={setZoomId}
                   />
                 ))}
               </div>
@@ -649,11 +836,14 @@ export default function Cart({
                     style={{ borderColor: r(0.12) }}
                   >
                     {PHOTOS[item.id] ? (
-                      <img
-                        src={PHOTOS[item.id]}
-                        alt={item.name}
-                        className="h-20 w-20 flex-shrink-0 rounded-xl object-cover"
-                      />
+                      <button
+                        type="button"
+                        onClick={() => setZoomId(item.id)}
+                        aria-label={`View a larger photo of ${item.name}`}
+                        className="h-20 w-20 flex-shrink-0 cursor-zoom-in overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E8465]"
+                      >
+                        <img src={PHOTOS[item.id]} alt="" className="h-full w-full object-cover" />
+                      </button>
                     ) : (
                       <div className="h-20 w-20 flex-shrink-0 rounded-xl" style={{ backgroundColor: r(0.08) }} />
                     )}
@@ -855,6 +1045,19 @@ Thank you for letting us be part of your day! 🥐
             }
           `}</style>
         </div>
+      )}
+
+      {/* Large photo view */}
+      {zoomId && MENU_ITEMS.some((m) => m.productId === zoomId) && (
+        <PhotoLightbox
+          item={MENU_ITEMS.find((m) => m.productId === zoomId)!}
+          price={PRODUCTS.find((p: Product) => p.id === zoomId)?.price ?? 0}
+          quantity={items.find((cartItem) => cartItem.productId === zoomId)?.quantity ?? 0}
+          onClose={() => setZoomId(null)}
+          onAdd={handleAddItem}
+          onIncrease={onIncreaseQuantity}
+          onDecrease={onDecreaseQuantity}
+        />
       )}
     </div>
   );
