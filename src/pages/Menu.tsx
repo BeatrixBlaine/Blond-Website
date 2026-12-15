@@ -71,7 +71,7 @@ export default function Menu() {
 
       <section className="pt-32 pb-24 md:pt-40 md:pb-32">
         <div className={CONTAINER}>
-          <p className={EYEBROW} style={{ color: r(0.65) }}>
+          <p className={`${EYEBROW} !font-sans`} style={{ color: r(0.65) }}>
             This month
           </p>
           <h1 className="font-display text-6xl md:text-8xl leading-none" style={{ color: BRAND }}>
