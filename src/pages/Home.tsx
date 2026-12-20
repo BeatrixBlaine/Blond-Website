@@ -22,6 +22,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 // Logo
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
+import { NightSky } from "@/app/components/Christmas";
+import { CHRISTMAS_ON, NIGHT_BG, NIGHT_TEXT, NIGHT_BUTTON_TEXT, GOLD_LIGHT } from "@/lib/christmas";
 import croissantIcon from "@/imports/IMG_1730.png";
 import blondLogo from "@/imports/IMG_1732__1_-1.png";
 
@@ -282,7 +284,12 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
       </header>
 
       {/* ── Hero — full-bleed photo, editorial spread layout ── */}
-      <section id="home" className="relative min-h-[100svh] flex flex-col overflow-hidden">
+      <section
+        id="home"
+        className="relative min-h-[100svh] flex flex-col overflow-hidden"
+        style={CHRISTMAS_ON ? { background: NIGHT_BG } : undefined}
+      >
+        {CHRISTMAS_ON && <NightSky />}
         {/* Background photo */}
         {/* <div className="absolute inset-0">
           <img
@@ -312,12 +319,22 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
 
         {/* Centre — BLOND logo, very large */}
         <Reveal variant="logo" className="absolute inset-0 flex items-center justify-center px-6 pointer-events-none">
-          <ImageWithFallback
-            src={blondLogo}
-            alt="BLOND"
-            className="w-72 sm:w-96 md:w-[520px] lg:w-[640px] xl:w-[720px] object-contain"
-            style={{}}
-          />
+          <div className="relative">
+            <ImageWithFallback
+              src={blondLogo}
+              alt="BLOND"
+              className="w-72 sm:w-96 md:w-[520px] lg:w-[640px] xl:w-[720px] object-contain"
+              style={CHRISTMAS_ON ? { filter: "brightness(0) invert(0.93) sepia(0.25)" } : {}}
+            />
+            {CHRISTMAS_ON && (
+              <span
+                className="absolute inset-x-0 top-1/2 mt-[70px] block text-center font-display text-2xl italic md:mt-[90px] md:text-4xl lg:mt-[110px]"
+                style={{ color: GOLD_LIGHT }}
+              >
+                Merry Christmas
+              </span>
+            )}
+          </div>
         </Reveal>
 
         {/* Scroll indicator */}
@@ -343,7 +360,7 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
             as="p"
             delay={3}
             className="text-center sm:text-left text-base md:text-lg font-sans font-light leading-snug max-w-xs"
-            style={{ fontWeight: 500, color: BRAND }}
+            style={{ fontWeight: 500, color: CHRISTMAS_ON ? NIGHT_TEXT : BRAND }}
           >
             A small neighbourhood bakery.
           </Reveal>
@@ -355,7 +372,7 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
           <button
             onClick={() => scrollTo("story")}
             className="flex-1 rounded sm:flex-none px-3 sm:px-8 py-3 text-[9px] sm:text-sm tracking-[0.08em] sm:tracking-[0.15em] uppercase transition-all duration-300 font-sans whitespace-nowrap"
-            style={{ backgroundColor: BRAND, color: BG }}
+            style={CHRISTMAS_ON ? { backgroundColor: NIGHT_TEXT, color: NIGHT_BUTTON_TEXT } : { backgroundColor: BRAND, color: BG }}
             onMouseEnter={(e) =>
               ((e.currentTarget as HTMLElement).style.opacity = "0.85")
             }
@@ -370,7 +387,7 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
           <button
             onClick={() => scrollTo("menu")}
             className="flex-1 rounded sm:flex-none px-3 sm:px-8 py-3 text-[9px] sm:text-sm tracking-[0.08em] sm:tracking-[0.15em] uppercase transition-all duration-300 font-sans whitespace-nowrap"
-            style={{ backgroundColor: BRAND, color: BG }}
+            style={CHRISTMAS_ON ? { backgroundColor: NIGHT_TEXT, color: NIGHT_BUTTON_TEXT } : { backgroundColor: BRAND, color: BG }}
             onMouseEnter={(e) =>
               ((e.currentTarget as HTMLElement).style.opacity = "0.85")
             }
@@ -385,7 +402,7 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
           <button
             onClick={() => scrollTo("order")}
             className="flex-1 rounded sm:flex-none px-3 sm:px-8 py-3 text-[9px] sm:text-sm tracking-[0.08em] sm:tracking-[0.15em] uppercase transition-all duration-300 font-sans whitespace-nowrap"
-            style={{ backgroundColor: BRAND, color: BG }}
+            style={CHRISTMAS_ON ? { backgroundColor: NIGHT_TEXT, color: NIGHT_BUTTON_TEXT } : { backgroundColor: BRAND, color: BG }}
             onMouseEnter={(e) =>
               ((e.currentTarget as HTMLElement).style.opacity = "0.85")
             }

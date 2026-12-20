@@ -75,3 +75,34 @@ p {
     animation: none !important;
   }
 }
+
+
+/* ── Christmas hero (see app/components/Christmas.tsx) ── */
+.night-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  animation: night-fall linear infinite;
+  will-change: transform;
+}
+@keyframes night-fall {
+  to { transform: translate3d(var(--dx, 0px), 110vh, 0); }
+}
+.night-light {
+  position: absolute;
+  border-radius: 9999px;
+  opacity: 0.55;
+  filter: blur(7px);
+  animation: night-twinkle 3s ease-in-out infinite;
+}
+@keyframes night-twinkle {
+  50% { opacity: 0.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .night-flake,
+  .night-light {
+    animation: none;
+  }
+}
