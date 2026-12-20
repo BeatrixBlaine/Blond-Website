@@ -1,12 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { Phone, Mail } from "lucide-react";
+import { Phone, Mail, ZoomIn } from "lucide-react";
 import type { CartItem } from "@/pages/Cart";
 import { PRODUCTS } from "@/data/products";
 import { MENU_ITEMS } from "@/data/menu";
 import { STORY_PARTS } from "@/data/story";
 import { BRAND, BG, DEEP, CONTAINER, SECTION, H2, EYEBROW, r } from "@/lib/theme";
 import { Reveal, RevealPhoto } from "@/app/components/Reveal";
+import PhotoLightbox from "@/app/components/PhotoLightbox";
 import {
   Menu,
   X,
@@ -128,10 +129,14 @@ const FAQS = [
 
 interface HomeProps {
   cartItems: CartItem[];
+  onAddItem: (productId: string) => void;
+  onIncreaseQuantity: (productId: string) => void;
+  onDecreaseQuantity: (productId: string) => void;
 }
 
-export default function Home({ cartItems }: HomeProps) {
+export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecreaseQuantity }: HomeProps) {
   const navigate = useNavigate();
+  const [zoomId, setZoomId] = useState<string | null>(null); // menu item shown in the large photo view
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -596,7 +601,26 @@ export default function Home({ cartItems }: HomeProps) {
             {FEATURED.map((item, i) => (
               <Reveal key={item.productId} delay={i}>
                 <RevealPhoto delay={i} className="mb-4 aspect-[3/2] overflow-hidden rounded-2xl sm:aspect-[4/5]">
-                  <img src={MENU_PHOTOS[item.productId]} alt={item.name} className="h-full w-full object-cover" />
+                  {/* Tap or click opens the large view, where the item can be added to the bag */}
+                  <button
+                    type="button"
+                    onClick={() => setZoomId(item.productId)}
+                    aria-label={`View a larger photo of ${item.name}`}
+                    className="group relative block h-full w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E8465]"
+                  >
+                    <img
+                      src={MENU_PHOTOS[item.productId]}
+                      alt=""
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full opacity-100 shadow-sm transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100"
+                      style={{ backgroundColor: "rgba(255,249,241,0.92)", color: BRAND }}
+                    >
+                      <ZoomIn size={16} />
+                    </span>
+                  </button>
                 </RevealPhoto>
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="font-sans text-base font-medium leading-snug" style={{ color: BRAND }}>
@@ -1015,6 +1039,19 @@ export default function Home({ cartItems }: HomeProps) {
 
           </div>
         </footer>
+
+      {/* ── Large photo view for the menu items ── */}
+      {zoomId && MENU_ITEMS.some((m) => m.productId === zoomId) && (
+        <PhotoLightbox
+          item={MENU_ITEMS.find((m) => m.productId === zoomId)!}
+          price={PRODUCTS.find((p) => p.id === zoomId)?.price ?? 0}
+          quantity={cartItems.find((cartItem) => cartItem.productId === zoomId)?.quantity ?? 0}
+          onClose={() => setZoomId(null)}
+          onAdd={onAddItem}
+          onIncrease={onIncreaseQuantity}
+          onDecrease={onDecreaseQuantity}
+        />
+      )}
 
       {/* ── Shopping Bag Notification ── */}
       {cartItems.length > 0 && (

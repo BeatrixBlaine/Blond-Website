@@ -47,7 +47,14 @@ export default function App() {
     <Routes>
       <Route
         path="/"
-        element={<Home cartItems={cartItems} />}
+        element={
+          <Home
+            cartItems={cartItems}
+            onAddItem={handleAddItem}
+            onIncreaseQuantity={handleIncreaseQuantity}
+            onDecreaseQuantity={handleDecreaseQuantity}
+          />
+        }
       />
       <Route path="/story" element={<Story />} />
       <Route path="/menu" element={<Menu />} />
