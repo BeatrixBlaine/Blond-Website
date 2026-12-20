@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import PageHeader from "@/app/components/PageHeader";
 import { STORY_PARTS } from "@/data/story";
 import { BRAND, BG, CONTAINER, EYEBROW, r } from "@/lib/theme";
+import { Reveal, RevealPhoto } from "@/app/components/Reveal";
 import storefront from "@/imports/storefront10.jpeg";
 import storyPhoto2 from "@/imports/storelogo.jpeg";
 import storyPhoto3 from "@/imports/storeFrontDesk.jpeg";
@@ -33,12 +34,12 @@ export default function Story() {
       {/* Title and the opening line of the story */}
       <section className="pt-32 pb-6 md:pt-40">
         <div className={CONTAINER}>
-          <h1 className="font-display text-6xl md:text-8xl leading-none" style={{ color: BRAND }}>
+          <Reveal as="h1" className="font-display text-6xl md:text-8xl leading-none" style={{ color: BRAND }}>
             Our Story
-          </h1>
-          <p className="mt-6 max-w-2xl font-display italic text-2xl md:text-3xl leading-snug" style={{ color: BRAND }}>
+          </Reveal>
+          <Reveal as="p" delay={1} className="mt-6 max-w-2xl font-display italic text-2xl md:text-3xl leading-snug" style={{ color: BRAND }}>
             “{STORY_PARTS[0][0]}”
-          </p>
+          </Reveal>
         </div>
       </section>
 
@@ -58,7 +59,7 @@ export default function Story() {
                   flip ? "lg:grid-cols-[6fr_5fr]" : "lg:grid-cols-[5fr_6fr]"
                 }`}
               >
-                <div
+                <RevealPhoto
                   className={`overflow-hidden rounded-2xl aspect-[4/3] lg:aspect-[4/5] ${flip ? "lg:order-2" : ""}`}
                   style={{ backgroundColor: r(0.08) }}
                 >
@@ -69,9 +70,9 @@ export default function Story() {
                     className="h-full w-full object-cover"
                     style={{ filter: "saturate(0.9) brightness(1.03)" }}
                   />
-                </div>
+                </RevealPhoto>
 
-                <div>
+                <Reveal delay={1}>
                   <p className={EYEBROW} style={{ color: r(0.65) }}>
                     Chapter {i + 1}
                   </p>
@@ -92,7 +93,7 @@ export default function Story() {
                       </p>
                     )}
                   </div>
-                </div>
+                </Reveal>
               </div>
             );
           })}
@@ -102,16 +103,18 @@ export default function Story() {
       {/* Next step */}
       <section style={{ backgroundColor: BRAND }}>
         <div className={`${CONTAINER} flex flex-col gap-6 py-16 sm:flex-row sm:items-center sm:justify-between`}>
-          <h2 className="font-display text-3xl md:text-4xl" style={{ color: BG }}>
+          <Reveal as="h2" className="font-display text-3xl md:text-4xl" style={{ color: BG }}>
             See what's baking.
-          </h2>
-          <button
+          </Reveal>
+          <Reveal
+            as="button"
+            delay={1}
             onClick={() => navigate("/menu")}
             className="self-start rounded border px-8 py-3 text-sm uppercase tracking-[0.15em] font-sans transition-opacity hover:opacity-80 sm:self-auto"
             style={{ borderColor: "rgba(255,249,241,0.6)", color: BG }}
           >
             See the menu
-          </button>
+          </Reveal>
         </div>
       </section>
     </div>

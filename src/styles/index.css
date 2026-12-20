@@ -25,3 +25,53 @@ p {
 .gallery-scroll::-webkit-scrollbar {
   display: none;
 }
+
+/* ── Scroll animations (see app/components/Reveal.tsx) ── */
+.reveal {
+  opacity: 0;
+}
+.reveal.in {
+  animation: reveal-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 130ms) both;
+}
+.reveal-logo.in {
+  animation-name: reveal-logo;
+  animation-duration: 1.6s;
+}
+.reveal-photo {
+  clip-path: inset(0 0 100% 0);
+}
+.reveal-photo img {
+  transform: scale(1.18);
+}
+.reveal-photo.in {
+  animation: reveal-clip 1.15s cubic-bezier(0.7, 0, 0.2, 1) calc(var(--i, 0) * 130ms) both;
+}
+.reveal-photo.in img {
+  animation: reveal-unzoom 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 130ms) both;
+}
+@keyframes reveal-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-logo {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-clip {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes reveal-unzoom {
+  from { transform: scale(1.18); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-photo,
+  .reveal-photo img {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+}

@@ -4,6 +4,7 @@ import PageHeader from "@/app/components/PageHeader";
 import { PRODUCTS } from "@/data/products";
 import { MENU_GROUPS, MENU_ITEMS, MenuItem } from "@/data/menu";
 import { BRAND, BG, CONTAINER, EYEBROW, r } from "@/lib/theme";
+import { Reveal } from "@/app/components/Reveal";
 
 function priceOf(productId: string) {
   const price = PRODUCTS.find((p) => p.id === productId)?.price ?? 0;
@@ -71,22 +72,22 @@ export default function Menu() {
 
       <section className="pt-32 pb-24 md:pt-40 md:pb-32">
         <div className={CONTAINER}>
-          <p className={`${EYEBROW} !font-sans`} style={{ color: r(0.65) }}>
+          <Reveal as="p" className={`${EYEBROW} !font-sans`} style={{ color: r(0.65) }}>
             This month
-          </p>
-          <h1 className="font-display text-6xl md:text-8xl leading-none" style={{ color: BRAND }}>
+          </Reveal>
+          <Reveal as="h1" delay={1} className="font-display text-6xl md:text-8xl leading-none" style={{ color: BRAND }}>
             Our Menu
-          </h1>
-          <p className="mt-6 max-w-xl font-sans font-light leading-relaxed" style={{ color: r(0.85) }}>
+          </Reveal>
+          <Reveal as="p" delay={2} className="mt-6 max-w-xl font-sans font-light leading-relaxed" style={{ color: r(0.85) }}>
             Baked in small batches. Please order at least 1 day in advance.
-          </p>
+          </Reveal>
 
           <div className="mt-14 grid grid-cols-1 gap-x-20 gap-y-12 lg:grid-cols-2">
-            <div>
+            <Reveal delay={3}>
               <MenuGroup groupKey={sweet.key} title={sweet.title} />
-            </div>
+            </Reveal>
 
-            <div>
+            <Reveal delay={4}>
               {rest.map((group) => (
                 <MenuGroup key={group.key} groupKey={group.key} title={group.title} />
               ))}
@@ -102,7 +103,7 @@ export default function Menu() {
                   Place a pre-order
                 </button>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
