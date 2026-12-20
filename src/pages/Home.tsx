@@ -6,6 +6,7 @@ import { PRODUCTS } from "@/data/products";
 import { MENU_ITEMS } from "@/data/menu";
 import { STORY_PARTS } from "@/data/story";
 import { BRAND, BG, DEEP, CONTAINER, SECTION, H2, EYEBROW, r } from "@/lib/theme";
+import { Reveal, RevealPhoto } from "@/app/components/Reveal";
 import {
   Menu,
   X,
@@ -305,14 +306,14 @@ export default function Home({ cartItems }: HomeProps) {
         </div>
 
         {/* Centre — BLOND logo, very large */}
-        <div className="absolute inset-0 flex items-center justify-center px-6 pointer-events-none">
+        <Reveal variant="logo" className="absolute inset-0 flex items-center justify-center px-6 pointer-events-none">
           <ImageWithFallback
             src={blondLogo}
             alt="BLOND"
             className="w-72 sm:w-96 md:w-[520px] lg:w-[640px] xl:w-[720px] object-contain"
             style={{}}
           />
-        </div>
+        </Reveal>
 
         {/* Scroll indicator */}
         <div className="absolute bottom-[160px] sm:bottom-28 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 sm:gap-3">
@@ -333,15 +334,17 @@ export default function Home({ cartItems }: HomeProps) {
         <div className="relative mt-auto flex flex-col sm:flex-row items-center sm:items-end justify-between gap-5 sm:gap-6 px-6 lg:px-12 pb-8 sm:pb-12">
 
           {/* Subtitle */}
-          <p
+          <Reveal
+            as="p"
+            delay={3}
             className="text-center sm:text-left text-base md:text-lg font-sans font-light leading-snug max-w-xs"
             style={{ fontWeight: 500, color: BRAND }}
           >
             A small neighbourhood bakery.
-          </p>
+          </Reveal>
 
           {/* CTAs */}
-          <div className="flex w-full sm:w-auto gap-2 sm:gap-3">
+          <Reveal delay={4} className="flex w-full sm:w-auto gap-2 sm:gap-3">
 
           {/* Our Story */}
           <button
@@ -388,7 +391,7 @@ export default function Home({ cartItems }: HomeProps) {
             Pre-order
           </button>
 
-        </div>
+        </Reveal>
         </div>
       </section>
 
@@ -507,7 +510,7 @@ export default function Home({ cartItems }: HomeProps) {
         style={{ backgroundColor: BG, borderTop: `1px solid ${r(0.1)}` }}
       >
         <div className={`${CONTAINER} grid grid-cols-1 items-center gap-10 lg:grid-cols-[5fr_6fr] lg:gap-16`}>
-          <div
+          <RevealPhoto
             className="aspect-[4/3] overflow-hidden rounded-2xl lg:aspect-[4/5]"
             style={{ backgroundColor: r(0.08) }}
           >
@@ -518,28 +521,32 @@ export default function Home({ cartItems }: HomeProps) {
               className="h-full w-full object-cover"
               style={{ filter: "saturate(0.9) brightness(1.03)" }}
             />
-          </div>
+          </RevealPhoto>
 
           <div>
-            <p className={`${EYEBROW} !font-sans`} style={{ color: r(0.65) }}>
+            <Reveal as="p" delay={1} className={`${EYEBROW} !font-sans`} style={{ color: r(0.65) }}>
               Our story
-            </p>
-            <h2 className="font-display text-3xl leading-tight md:text-4xl" style={{ color: BRAND }}>
+            </Reveal>
+            <Reveal as="h2" delay={2} className="font-display text-3xl leading-tight md:text-4xl" style={{ color: BRAND }}>
               “{STORY_PARTS[0][0]}”
-            </h2>
-            <p
+            </Reveal>
+            <Reveal
+              as="p"
+              delay={3}
               className="mt-5 max-w-lg line-clamp-4 font-sans text-justify text-sm font-light leading-relaxed md:text-[15px]"
               style={{ color: r(0.9) }}
             >
               {STORY_PARTS[0][1]}
-            </p>
-            <button
+            </Reveal>
+            <Reveal
+              as="button"
+              delay={4}
               onClick={() => navigate("/story")}
               className="mt-7 font-sans text-sm underline underline-offset-[6px] transition-opacity hover:opacity-60"
               style={{ color: BRAND }}
             >
               Read the full story
-            </button>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -566,29 +573,31 @@ export default function Home({ cartItems }: HomeProps) {
         />
         <div className={`${CONTAINER} relative z-10`}>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
+            <Reveal>
               <p className={`${EYEBROW} !font-sans`} style={{ color: r(0.65) }}>
                 This month
               </p>
               <h2 className={H2} style={{ color: BRAND }}>
                 Our Menu
               </h2>
-            </div>
-            <button
+            </Reveal>
+            <Reveal
+              as="button"
+              delay={1}
               onClick={() => navigate("/menu")}
               className="font-sans text-sm underline underline-offset-[6px] transition-opacity hover:opacity-60"
               style={{ color: BRAND }}
             >
               See everything
-            </button>
+            </Reveal>
           </div>
 
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:gap-8">
-            {FEATURED.map((item) => (
-              <div key={item.productId}>
-                <div className="mb-4 aspect-[3/2] overflow-hidden rounded-2xl sm:aspect-[4/5]">
+            {FEATURED.map((item, i) => (
+              <Reveal key={item.productId} delay={i}>
+                <RevealPhoto delay={i} className="mb-4 aspect-[3/2] overflow-hidden rounded-2xl sm:aspect-[4/5]">
                   <img src={MENU_PHOTOS[item.productId]} alt={item.name} className="h-full w-full object-cover" />
-                </div>
+                </RevealPhoto>
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="font-sans text-base font-medium leading-snug" style={{ color: BRAND }}>
                     {item.name}
@@ -605,7 +614,7 @@ export default function Home({ cartItems }: HomeProps) {
                     {item.desc}
                   </p>
                 )}
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -616,19 +625,20 @@ export default function Home({ cartItems }: HomeProps) {
         
         <div className={`relative ${CONTAINER}`}>
 
-          <h2 className={`${H2} mb-8`} style={{ color: BG }}>
+          <Reveal as="h2" className={`${H2} mb-8`} style={{ color: BG }}>
             Pre-order<br />
             <em>Available</em>
-          </h2>
+          </Reveal>
 
-          <p className="max-w-xl mb-14 leading-relaxed font-sans font-light" style={{ color: `rgba(255,249,241,0.85)` }}>
+          <Reveal as="p" delay={1} className="max-w-xl mb-14 leading-relaxed font-sans font-light" style={{ color: `rgba(255,249,241,0.85)` }}>
             Reserve your favourite pastries ahead of time, so you can simply come by, pick them up and skip the queue.
-          </p>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 mb-14 text-left">
             {ORDER_STEPS.map((step, i) => (
-              <div
+              <Reveal
                 key={step.n}
+                delay={i + 1}
                 className={i === 0 ? "md:pr-10" : "md:px-10 md:border-l"}
                 style={{ borderColor: `rgba(255,249,241,0.25)` }}
               >
@@ -641,14 +651,15 @@ export default function Home({ cartItems }: HomeProps) {
                 <p className="font-sans font-light leading-relaxed" style={{ color: `rgba(255,249,241,0.82)` }}>
                   {step.desc}
                 </p>
-              </div>
+              </Reveal>
             ))}
           </div>
 
-          <p className="text-sm leading-relaxed font-sans font-light mb-10" style={{ color: `rgba(255,249,241,0.75)` }}>
+          <Reveal as="p" className="text-sm leading-relaxed font-sans font-light mb-10" style={{ color: `rgba(255,249,241,0.75)` }}>
             Larger orders, events or special requests? Get in touch through WhatsApp or email. We’d love to help.
-          </p>
+          </Reveal>
 
+          <Reveal delay={1}>
           <button
             onClick={() => {
               navigate("/cart");
@@ -674,22 +685,24 @@ export default function Home({ cartItems }: HomeProps) {
               <line x1="10" y1="14" x2="21" y2="3"></line>
             </svg>
           </button>
+          </Reveal>
         </div>
       </section>
 
       {/* ── Address ── */}
       <section id="address" className={SECTION} style={{ backgroundColor: BG, borderTop: `1px solid ${r(0.1)}` }}>
         <div className={CONTAINER}>
-          <div className="mb-12 md:mb-16">
+          <Reveal className="mb-12 md:mb-16">
             <p className={`${EYEBROW} !font-sans`} style={{ color: BRAND, opacity: 0.8 }}>Visit us</p>
             <h2 className={H2} style={{ color: BRAND }}>
               Coming To Our Bakery
             </h2>
-          </div>
+          </Reveal>
 
           <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
             {/* Map */}
-            <div
+            <Reveal
+              delay={1}
               className="rounded-2xl h-72 lg:h-auto lg:min-h-[520px] overflow-hidden border"
               style={{ borderColor: r(0.15), backgroundColor: r(0.06) }}
             >
@@ -703,10 +716,10 @@ export default function Home({ cartItems }: HomeProps) {
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
-            </div>
+            </Reveal>
 
             {/* Details card */}
-            <div className="rounded-2xl p-7 md:p-11" style={{ backgroundColor: BRAND, color: BG }}>
+            <Reveal delay={2} className="rounded-2xl p-7 md:p-11" style={{ backgroundColor: BRAND, color: BG }}>
               <h3 className="font-display text-2xl md:text-3xl mb-4">Opening hours</h3>
               <div className="mb-9">
                 {[
@@ -747,7 +760,7 @@ export default function Home({ cartItems }: HomeProps) {
                 Get Directions
                 <ExternalLink size={12} style={{ opacity: 0.6 }} />
               </a>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -771,12 +784,13 @@ export default function Home({ cartItems }: HomeProps) {
       />
 
         <div className={`relative ${CONTAINER}`}>
-          <h2 className={`${H2} mb-12`} style={{ color: BRAND }}>FAQ</h2>
+          <Reveal as="h2" className={`${H2} mb-12`} style={{ color: BRAND }}>FAQ</Reveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
             {FAQS.map((faq, i) => (
-              <div
+              <Reveal
                 key={i}
+                delay={i % 2}
                 className="rounded-2xl border transition-colors duration-300"
                 style={{
                   borderColor: openFaq === i ? r(0.3) : r(0.14),
@@ -814,11 +828,11 @@ export default function Home({ cartItems }: HomeProps) {
                     </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
 
-          <p className="mt-12 text-center font-sans font-light leading-relaxed" style={{ color: r(0.8) }}>
+          <Reveal as="p" className="mt-12 text-center font-sans font-light leading-relaxed" style={{ color: r(0.8) }}>
             Can’t find your answer? Email us at
             <br />
             <a
@@ -828,7 +842,7 @@ export default function Home({ cartItems }: HomeProps) {
             >
               blondbakeri@gmail.com
             </a>
-          </p>
+          </Reveal>
         </div>
       </section>
 
@@ -840,36 +854,42 @@ export default function Home({ cartItems }: HomeProps) {
       >
         <div className={`${CONTAINER} text-center`}>
 
-          <div
+          <Reveal
             className="mb-6 text-xs font-bold uppercase tracking-[0.3em] font-sans"
             style={{ color: r(0.45) }}
           >
             Inquiries
-          </div>
+          </Reveal>
 
-          <h2
+          <Reveal
+            as="h2"
+            delay={1}
             className={H2}
             style={{ color: BRAND }}
           >
             We'd love to<br className="hidden sm:block" /> hear from you.
-          </h2>
+          </Reveal>
 
-          <p
+          <Reveal
+            as="p"
+            delay={2}
             className="mx-auto mt-8 max-w-2xl text-base leading-relaxed sm:text-lg"
             style={{ color: r(0.7) }}
           >
             Thank you for your interest in Blond. 
             Whether you're looking for bulk orders, placing an order for an event, or  
             interested in collaborating, feel free to reach out.
-          </p>
+          </Reveal>
 
-          <a
+          <Reveal
+            as="a"
+            delay={3}
             href="mailto:blondbakeri@gmail.com"
             className="mt-10 inline-block text-lg underline underline-offset-8 transition-opacity hover:opacity-60 sm:text-xl"
             style={{ color: BRAND }}
           >
             blondbakeri@gmail.com
-          </a>
+          </Reveal>
 
         </div>
       </section>
