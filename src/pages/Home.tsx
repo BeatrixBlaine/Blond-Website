@@ -326,7 +326,14 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
               className="w-72 sm:w-96 md:w-[520px] lg:w-[640px] xl:w-[720px] object-contain"
               style={CHRISTMAS_ON ? { filter: "brightness(0) invert(0.93) sepia(0.25)" } : {}}
             />
-            
+            {CHRISTMAS_ON && (
+              <span
+                className="absolute inset-x-0 top-1/2 mt-[70px] block text-center font-display text-2xl italic md:mt-[90px] md:text-4xl lg:mt-[110px]"
+                style={{ color: GOLD_LIGHT }}
+              >
+                Merry Christmas
+              </span>
+            )}
           </div>
         </Reveal>
 
