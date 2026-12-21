@@ -31,7 +31,7 @@ export default function Story() {
 
   return (
     <div style={{ backgroundColor: BG, color: BRAND, minHeight: "100vh" }}>
-      <PageHeader label="Our story" night />
+      <PageHeader label="Our story" />
 
       {/* Title and the opening line of the story */}
       <NightSection className={`pt-32 md:pt-40 ${CHRISTMAS_ON ? "pb-14 md:pb-16" : "pb-6"}`}>

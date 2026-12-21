@@ -70,7 +70,7 @@ export default function Menu() {
 
   return (
     <div style={{ backgroundColor: BG, color: BRAND, minHeight: "100vh" }}>
-      <PageHeader label="Our menu" night />
+      <PageHeader label="Our menu" />
 
       <NightSection className={`pt-32 md:pt-40 ${CHRISTMAS_ON ? "pb-14 md:pb-16" : ""}`}>
         <div className={CONTAINER}>

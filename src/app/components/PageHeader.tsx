@@ -5,14 +5,12 @@ import { CHRISTMAS_ON, NIGHT_TEXT } from "@/lib/christmas";
 
 interface PageHeaderProps {
   label: string;
-  /** Christmas: pine bar, for pages that start with the winter-night title area */
-  night?: boolean;
 }
 
 // Fixed top bar used by the Cart, Story and Menu pages: a Back button and the page name
-export default function PageHeader({ label, night = false }: PageHeaderProps) {
+export default function PageHeader({ label }: PageHeaderProps) {
   const navigate = useNavigate();
-  const dark = CHRISTMAS_ON && night;
+  const dark = CHRISTMAS_ON; // pine bar at Christmas, same as the Home navbar
 
   return (
     <header

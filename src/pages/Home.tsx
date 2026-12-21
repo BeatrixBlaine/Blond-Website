@@ -198,10 +198,10 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
       <header
         className="fixed top-0 left-0 right-0 z-50"
         style={{
-          backgroundColor: `rgba(255,249,241,0.96)`,
+          backgroundColor: CHRISTMAS_ON ? "rgba(31,53,42,0.94)" : `rgba(255,249,241,0.96)`,
           backdropFilter: "blur(8px)",
-          borderBottom: `1px solid ${r(0.12)}`,
-          boxShadow: `0 1px 12px ${r(0.06)}`,
+          borderBottom: CHRISTMAS_ON ? "1px solid rgba(201,162,75,0.35)" : `1px solid ${r(0.12)}`,
+          boxShadow: CHRISTMAS_ON ? "none" : `0 1px 12px ${r(0.06)}`,
           opacity: scrolled ? 1 : 0,
           pointerEvents: scrolled ? "auto" : "none",
           transition: "opacity 0.5s ease",
@@ -216,7 +216,7 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
               src={croissantIcon}
               alt="BLOND"
               className="h-10 w-auto object-contain"
-              style={{ mixBlendMode: "multiply" }}
+              style={CHRISTMAS_ON ? { filter: "brightness(0) invert(0.93)" } : { mixBlendMode: "multiply" }}
             />
           </button>
 
@@ -226,9 +226,9 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
                 <button
                   onClick={() => scrollTo(link.id)}
                   className="text-sm tracking-[0.12em] uppercase transition-colors duration-200"
-                  style={{ color: r(0.55) }}
-                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = BRAND)}
-                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = r(0.55))}
+                  style={{ color: CHRISTMAS_ON ? "rgba(246,238,221,0.75)" : r(0.55) }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = CHRISTMAS_ON ? GOLD_LIGHT : BRAND)}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = CHRISTMAS_ON ? "rgba(246,238,221,0.75)" : r(0.55))}
                 >
                   {link.label}
                 </button>
@@ -240,7 +240,7 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
             className="md:hidden p-1 transition-opacity hover:opacity-60"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle menu"
-            style={{ color: BRAND }}
+            style={{ color: CHRISTMAS_ON ? NIGHT_TEXT : BRAND }}
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
