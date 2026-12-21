@@ -74,14 +74,11 @@ export default function Menu() {
 
       <NightSection className={`pt-32 md:pt-40 ${CHRISTMAS_ON ? "pb-14 md:pb-16" : ""}`}>
         <div className={CONTAINER}>
-          <Reveal as="p" className={`${EYEBROW} !font-sans`} style={{ color: CHRISTMAS_ON ? GOLD_LIGHT : r(0.65) }}>
-            This month
-          </Reveal>
           <Reveal as="h1" delay={1} className="font-display text-6xl md:text-8xl leading-none" style={{ color: CHRISTMAS_ON ? NIGHT_TEXT : BRAND }}>
             Our Menu
           </Reveal>
-          <Reveal as="p" delay={2} className="mt-6 max-w-xl font-sans font-light leading-relaxed" style={{ color: CHRISTMAS_ON ? NIGHT_TEXT : r(0.85) }}>
-            Baked in small batches. Please order at least 1 day in advance.
+          <Reveal as="p" delay={2} className="mt-6 max-w-xl !font-sans font-light leading-relaxed" style={{ color: CHRISTMAS_ON ? NIGHT_TEXT : r(0.85) }}>
+            Small batches, fresh bakes, happy days. Our goodies are prepared a day ahead.
           </Reveal>
         </div>
       </NightSection>

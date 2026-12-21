@@ -47,7 +47,7 @@ function MenuRow({ item, price, quantity, added, onAdd, onIncrease, onDecrease, 
             className="pointer-events-none absolute left-full top-1/2 z-30 ml-4 hidden w-64 -translate-y-1/2 rounded-2xl bg-white p-2 shadow-[0_24px_50px_-12px_rgba(60,40,20,0.45)] group-hover:block"
           >
             <img src={photo} alt="" className="aspect-square w-full rounded-xl object-cover" />
-            <span className="block px-1.5 pb-1 pt-2 font-sans text-sm font-medium" style={{ color: BRAND }}>
+            <span className="block px-1.5 pb-1 pt-2 !font-sans text-sm font-medium" style={{ color: BRAND }}>
               {item.name}
             </span>
           </div>
@@ -55,7 +55,7 @@ function MenuRow({ item, price, quantity, added, onAdd, onIncrease, onDecrease, 
       </div>
 
       <div className="col-start-2 row-start-1 min-w-0">
-        <p className="font-sans text-base font-medium leading-snug" style={{ color: BRAND }}>
+        <p className="!font-sans text-base font-medium leading-snug" style={{ color: BRAND }}>
           {item.name}
         </p>
         {item.desc && (

@@ -596,9 +596,6 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
         <div className={`${CONTAINER} relative z-10`}>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <Reveal>
-              <p className={`${EYEBROW} !font-sans`} style={{ color: r(0.65) }}>
-                This month
-              </p>
               <h2 className={H2} style={{ color: BRAND }}>
                 Our Menu
               </h2>
@@ -640,7 +637,7 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
                   </button>
                 </RevealPhoto>
                 <div className="flex items-baseline justify-between gap-3">
-                  <p className="font-sans text-base font-medium leading-snug" style={{ color: BRAND }}>
+                  <p className="!font-sans text-base font-medium leading-snug" style={{ color: BRAND }}>
                     {item.name}
                   </p>
                   <span
@@ -671,7 +668,7 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
             <em>Available</em>
           </Reveal>
 
-          <Reveal as="p" delay={1} className="max-w-xl mb-14 leading-relaxed font-sans font-light" style={{ color: `rgba(255,249,241,0.85)` }}>
+          <Reveal as="p" delay={1} className="max-w-xl mb-14 leading-relaxed !font-sans font-light" style={{ color: `rgba(255,249,241,0.85)` }}>
             Reserve your favourite pastries ahead of time, so you can simply come by, pick them up and skip the queue.
           </Reveal>
 
@@ -689,7 +686,7 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
                 <div className="text-xl font-sans font-medium mb-2" style={{ color: BG }}>
                   {step.title}
                 </div>
-                <p className="font-sans font-light leading-relaxed" style={{ color: `rgba(255,249,241,0.82)` }}>
+                <p className="font-sans text-justify font-light leading-relaxed" style={{ color: `rgba(255,249,241,0.82)` }}>
                   {step.desc}
                 </p>
               </Reveal>
@@ -863,7 +860,7 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
                   >
                     <div className="overflow-hidden">
                       <div className={openFaq === i ? "pb-6" : ""}>
-                        <p className="leading-relaxed font-sans font-light" style={{ color: r(0.88) }}>
+                        <p className="leading-relaxed text-justify font-sans font-light" style={{ color: r(0.88) }}>
                           {faq.a}
                         </p>
                       </div>
