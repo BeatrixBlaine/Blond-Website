@@ -5,6 +5,8 @@ import { PRODUCTS } from "@/data/products";
 import { MENU_GROUPS, MENU_ITEMS, MenuItem } from "@/data/menu";
 import { BRAND, BG, CONTAINER, EYEBROW, r } from "@/lib/theme";
 import { Reveal } from "@/app/components/Reveal";
+import { NightSection, Bow } from "@/app/components/Christmas";
+import { CHRISTMAS_ON, NIGHT_TEXT, GOLD_LIGHT, BLOCK_CARD } from "@/lib/christmas";
 
 function priceOf(productId: string) {
   const price = PRODUCTS.find((p) => p.id === productId)?.price ?? 0;
@@ -68,20 +70,24 @@ export default function Menu() {
 
   return (
     <div style={{ backgroundColor: BG, color: BRAND, minHeight: "100vh" }}>
-      <PageHeader label="Our menu" />
+      <PageHeader label="Our menu" night />
 
-      <section className="pt-32 pb-24 md:pt-40 md:pb-32">
+      <NightSection className={`pt-32 md:pt-40 ${CHRISTMAS_ON ? "pb-14 md:pb-16" : ""}`}>
         <div className={CONTAINER}>
-          <Reveal as="p" className={`${EYEBROW} !font-sans`} style={{ color: r(0.65) }}>
+          <Reveal as="p" className={`${EYEBROW} !font-sans`} style={{ color: CHRISTMAS_ON ? GOLD_LIGHT : r(0.65) }}>
             This month
           </Reveal>
-          <Reveal as="h1" delay={1} className="font-display text-6xl md:text-8xl leading-none" style={{ color: BRAND }}>
+          <Reveal as="h1" delay={1} className="font-display text-6xl md:text-8xl leading-none" style={{ color: CHRISTMAS_ON ? NIGHT_TEXT : BRAND }}>
             Our Menu
           </Reveal>
-          <Reveal as="p" delay={2} className="mt-6 max-w-xl font-sans font-light leading-relaxed" style={{ color: r(0.85) }}>
+          <Reveal as="p" delay={2} className="mt-6 max-w-xl font-sans font-light leading-relaxed" style={{ color: CHRISTMAS_ON ? NIGHT_TEXT : r(0.85) }}>
             Baked in small batches. Please order at least 1 day in advance.
           </Reveal>
+        </div>
+      </NightSection>
 
+      <section className="pb-24 md:pb-32">
+        <div className={CONTAINER}>
           <div className="mt-14 grid grid-cols-1 gap-x-20 gap-y-12 lg:grid-cols-2">
             <Reveal delay={3}>
               <MenuGroup groupKey={sweet.key} title={sweet.title} />
@@ -92,7 +98,8 @@ export default function Menu() {
                 <MenuGroup key={group.key} groupKey={group.key} title={group.title} />
               ))}
 
-              <div className="mt-12 rounded-2xl p-8" style={{ backgroundColor: BRAND, color: BG }}>
+              <div className="relative mt-12 rounded-2xl p-8" style={{ ...BLOCK_CARD, color: BG }}>
+                <Bow className="-top-6 right-6" />
                 
                 <h2 className="mb-6 font-display text-2xl leading-snug">Save your favourites and pick them up fresh.</h2>
                 <button

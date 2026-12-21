@@ -22,8 +22,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 // Logo
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
-import { NightSky } from "@/app/components/Christmas";
-import { CHRISTMAS_ON, NIGHT_BG, NIGHT_TEXT, NIGHT_BUTTON_TEXT, GOLD_LIGHT } from "@/lib/christmas";
+import { NightSky, Bow } from "@/app/components/Christmas";
+import { CHRISTMAS_ON, NIGHT_BG, NIGHT_TEXT, NIGHT_BUTTON_TEXT, GOLD_LIGHT, BLOCK_FULL, BLOCK_CARD } from "@/lib/christmas";
 import croissantIcon from "@/imports/IMG_1730.png";
 import blondLogo from "@/imports/IMG_1732__1_-1.png";
 
@@ -662,7 +662,7 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
       </section>
 
       {/* ── Order ── */}
-      <section id="order" className={`${SECTION} relative overflow-hidden`} style={{ backgroundColor: BRAND }}>
+      <section id="order" className={`${SECTION} relative overflow-hidden`} style={BLOCK_FULL}>
         
         <div className={`relative ${CONTAINER}`}>
 
@@ -760,7 +760,8 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
             </Reveal>
 
             {/* Details card */}
-            <Reveal delay={2} className="rounded-2xl p-7 md:p-11" style={{ backgroundColor: BRAND, color: BG }}>
+            <Reveal delay={2} className="relative rounded-2xl p-7 md:p-11" style={{ ...BLOCK_CARD, color: BG }}>
+              <Bow className="-top-6 right-8" />
               <h3 className="font-display text-2xl md:text-3xl mb-4">Opening hours</h3>
               <div className="mb-9">
                 {[
@@ -936,7 +937,7 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
       </section>
 
       {/* ── Footer ── */}
-        <footer style={{ backgroundColor: BRAND }}>
+        <footer style={BLOCK_FULL}>
           <div className={`${CONTAINER} py-14 md:py-16 text-center`}>
 
             {/* Logo */}

@@ -4,6 +4,8 @@ import PageHeader from "@/app/components/PageHeader";
 import { STORY_PARTS } from "@/data/story";
 import { BRAND, BG, CONTAINER, EYEBROW, r } from "@/lib/theme";
 import { Reveal, RevealPhoto } from "@/app/components/Reveal";
+import { NightSection } from "@/app/components/Christmas";
+import { CHRISTMAS_ON, NIGHT_TEXT, BLOCK_FULL } from "@/lib/christmas";
 import storefront from "@/imports/storefront10.jpeg";
 import storyPhoto2 from "@/imports/storelogo.jpeg";
 import storyPhoto3 from "@/imports/storeFrontDesk.jpeg";
@@ -29,22 +31,22 @@ export default function Story() {
 
   return (
     <div style={{ backgroundColor: BG, color: BRAND, minHeight: "100vh" }}>
-      <PageHeader label="Our story" />
+      <PageHeader label="Our story" night />
 
       {/* Title and the opening line of the story */}
-      <section className="pt-32 pb-6 md:pt-40">
+      <NightSection className={`pt-32 md:pt-40 ${CHRISTMAS_ON ? "pb-14 md:pb-16" : "pb-6"}`}>
         <div className={CONTAINER}>
-          <Reveal as="h1" className="font-display text-6xl md:text-8xl leading-none" style={{ color: BRAND }}>
+          <Reveal as="h1" className="font-display text-6xl md:text-8xl leading-none" style={{ color: CHRISTMAS_ON ? NIGHT_TEXT : BRAND }}>
             Our Story
           </Reveal>
-          <Reveal as="p" delay={1} className="mt-6 max-w-2xl font-display italic text-2xl md:text-3xl leading-snug" style={{ color: BRAND }}>
+          <Reveal as="p" delay={1} className="mt-6 max-w-2xl font-display italic text-2xl md:text-3xl leading-snug" style={{ color: CHRISTMAS_ON ? NIGHT_TEXT : BRAND }}>
             “{STORY_PARTS[0][0]}”
           </Reveal>
         </div>
-      </section>
+      </NightSection>
 
       {/* The three chapters, photo and text side by side */}
-      <section className="pt-10 pb-20 md:pt-16 md:pb-28">
+      <section className={`pb-20 md:pb-28 ${CHRISTMAS_ON ? "pt-16 md:pt-20" : "pt-10 md:pt-16"}`}>
         <div className={`${CONTAINER} space-y-20 md:space-y-28`}>
           {STORY_PARTS.map((paragraphs, i) => {
             const photo = PHOTOS[i % PHOTOS.length];
@@ -101,7 +103,7 @@ export default function Story() {
       </section>
 
       {/* Next step */}
-      <section style={{ backgroundColor: BRAND }}>
+      <section style={BLOCK_FULL}>
         <div className={`${CONTAINER} flex flex-col gap-6 py-16 sm:flex-row sm:items-center sm:justify-between`}>
           <Reveal as="h2" className="font-display text-3xl md:text-4xl" style={{ color: BG }}>
             See what's baking.

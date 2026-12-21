@@ -23,3 +23,12 @@ export const NIGHT_BG = "radial-gradient(ellipse at 50% 40%, #3b5a47 0%, #1f352a
 export const NIGHT_TEXT = "#F6EEDD";
 export const NIGHT_BUTTON_TEXT = "#2F4A3A";
 export const GOLD_LIGHT = "#E8C877";
+
+// Pine blocks: the tan blocks (order section, footer, cards) turn pine green at Christmas.
+const PINE_GRADIENT = "linear-gradient(160deg, #36553f, #26402f)";
+export const BLOCK_FULL: { backgroundColor?: string; background?: string; boxShadow?: string } = CHRISTMAS_ON
+  ? { background: PINE_GRADIENT }
+  : { backgroundColor: "#9E8465" };
+export const BLOCK_CARD: { backgroundColor?: string; background?: string; boxShadow?: string } = CHRISTMAS_ON
+  ? { background: PINE_GRADIENT, boxShadow: "inset 0 0 0 1px rgba(201,162,75,0.45)" }
+  : { backgroundColor: "#9E8465" };
