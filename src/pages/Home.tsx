@@ -23,7 +23,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 // Logo
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
 import { NightSky, Bow } from "@/app/components/Christmas";
-import { CHRISTMAS_ON, NIGHT_BG, NIGHT_TEXT, NIGHT_BUTTON_TEXT, GOLD_LIGHT, BLOCK_FULL, BLOCK_CARD } from "@/lib/christmas";
+import { CHRISTMAS_ON, NIGHT_BG, NIGHT_TEXT, NIGHT_BUTTON_TEXT, GOLD_LIGHT, BLOCK_FULL, BLOCK_CARD, RED_GRADIENT } from "@/lib/christmas";
 import croissantIcon from "@/imports/IMG_1730.png";
 import blondLogo from "@/imports/IMG_1732__1_-1.png";
 
@@ -577,7 +577,7 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
       <section
         id="menu"
         className={`${SECTION} relative overflow-hidden`}
-        style={{ backgroundColor: DEEP, borderTop: `1px solid ${r(0.1)}` }}
+        style={CHRISTMAS_ON ? { background: RED_GRADIENT } : { backgroundColor: DEEP, borderTop: `1px solid ${r(0.1)}` }}
       >
         {/* Croissant background */}
         <img
@@ -589,14 +589,15 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
             width: "550px",
             right: "-120px",
             top: "80px",
-            opacity: 0.06,
+            opacity: CHRISTMAS_ON ? 0.05 : 0.06,
+            filter: CHRISTMAS_ON ? "brightness(0) invert(1)" : undefined,
             transform: "rotate(-12deg)",
           }}
         />
         <div className={`${CONTAINER} relative z-10`}>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <Reveal>
-              <h2 className={H2} style={{ color: BRAND }}>
+              <h2 className={H2} style={{ color: CHRISTMAS_ON ? NIGHT_TEXT : BRAND }}>
                 Our Menu
               </h2>
             </Reveal>
@@ -605,7 +606,7 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
               delay={1}
               onClick={() => navigate("/menu")}
               className="font-sans text-sm underline underline-offset-[6px] transition-opacity hover:opacity-60"
-              style={{ color: BRAND }}
+              style={{ color: CHRISTMAS_ON ? GOLD_LIGHT : BRAND }}
             >
               See everything
             </Reveal>
@@ -637,18 +638,18 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
                   </button>
                 </RevealPhoto>
                 <div className="flex items-baseline justify-between gap-3">
-                  <p className="!font-sans text-base font-medium leading-snug" style={{ color: BRAND }}>
+                  <p className="!font-sans text-base font-medium leading-snug" style={{ color: CHRISTMAS_ON ? NIGHT_TEXT : BRAND }}>
                     {item.name}
                   </p>
                   <span
                     className="whitespace-nowrap font-serif text-sm font-medium"
-                    style={{ color: BRAND, fontFamily: '"Times New Roman", Times, serif' }}
+                    style={{ color: CHRISTMAS_ON ? NIGHT_TEXT : BRAND, fontFamily: '"Times New Roman", Times, serif' }}
                   >
                     {(PRODUCTS.find((p) => p.id === item.productId)?.price ?? 0) / 1000}k
                   </span>
                 </div>
                 {item.desc && (
-                  <p className="mt-1 line-clamp-3 font-sans text-sm font-light leading-relaxed" style={{ color: r(0.82) }}>
+                  <p className="mt-1 line-clamp-3 font-sans text-sm font-light leading-relaxed" style={{ color: CHRISTMAS_ON ? "rgba(246,238,221,0.85)" : r(0.82) }}>
                     {item.desc}
                   </p>
                 )}

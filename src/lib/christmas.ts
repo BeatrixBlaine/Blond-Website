@@ -32,3 +32,6 @@ export const BLOCK_FULL: { backgroundColor?: string; background?: string; boxSha
 export const BLOCK_CARD: { backgroundColor?: string; background?: string; boxShadow?: string } = CHRISTMAS_ON
   ? { background: PINE_GRADIENT, boxShadow: "inset 0 0 0 1px rgba(201,162,75,0.45)" }
   : { backgroundColor: "#9E8465" };
+
+// Red block (Menu section): a muted wine red with the same lightness as the pine green.
+export const RED_GRADIENT = "linear-gradient(160deg, #7d3236, #5c2328)";
