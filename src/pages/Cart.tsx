@@ -1,3 +1,4 @@
+import { isOpenOn, hoursKind, specialHoursNotice } from "@/lib/schedule";
 import { Fragment, useState, useEffect, useRef } from "react";
 import { Plus, Minus, Trash2, ExternalLink, ShoppingBag, Check } from "lucide-react";
 import { Product, PRODUCTS } from "@/data/products";
@@ -214,34 +215,22 @@ export default function Cart({
     return `${year}-${month}-${day}`;
   };
 
+  // Normally closed on Mondays and Tuesdays; one-off changes live in lib/schedule.ts
   const isBakeryOpen = () => {
   if (!orderDate) return true;
-
-  const selectedDate = new Date(orderDate + "T00:00:00");
-  const day = selectedDate.getDay();
-
-  // Sunday = 0
-  // Monday = 1
-  // Tuesday = 2
-  // Wednesday = 3
-  // Thursday = 4
-  // Friday = 5
-  // Saturday = 6
-
-  return day !== 1 && day !== 2;
+  return isOpenOn(orderDate);
 };
 
   // Pickup Hour
   const getAvailablePickupTimes = () => {
   if (!orderDate) return [];
 
-  const selectedDate = new Date(orderDate + "T00:00:00");
-  const day = selectedDate.getDay();
+  const kind = hoursKind(orderDate);
 
   const times: string[] = [];
 
-  // Wednesday - Friday
-  if (day >= 3 && day <= 5) {
+  // Wednesday - Friday (also the special opening days)
+  if (kind === "weekday") {
     for (let hour = 7; hour <= 15; hour++) {
       if (hour === 7) {
         times.push("07:30");
@@ -252,7 +241,7 @@ export default function Cart({
   }
 
   // Saturday - Sunday
-  if (day === 6 || day === 0) {
+  if (kind === "weekend") {
     for (let hour = 7; hour <= 15; hour++) {
       times.push(`${String(hour).padStart(2, "0")}:00`);
     }
@@ -381,7 +370,7 @@ export default function Cart({
 
   if (!isBakeryOpen()) {
     alert(
-      "We're closed on Mondays and Tuesdays. Please select another pickup date."
+      "We're closed on that day. Please select another pickup date."
     );
     return;
   }
@@ -467,9 +456,14 @@ export default function Cart({
                   className="text-sm mt-2 font-sans"
                   style={{ color: "#b45309" }}
                   >
-                  We're closed on Mondays and Tuesdays. Please choose another date.
+                  We're closed on this day. Please choose another date.
                   </p>
               )}
+            {specialHoursNotice() && (
+              <p className="mt-2 font-sans text-xs leading-relaxed" style={{ color: r(0.7) }}>
+                {specialHoursNotice()}
+              </p>
+            )}
           </div>
           
           {/* Pickup Time Field */}

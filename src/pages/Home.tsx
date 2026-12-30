@@ -1,3 +1,4 @@
+import { specialHoursNotice } from "@/lib/schedule";
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Phone, Mail, ZoomIn } from "lucide-react";
@@ -787,6 +788,11 @@ export default function Home({ cartItems, onAddItem, onIncreaseQuantity, onDecre
               <p className="font-sans font-light leading-relaxed mb-2" style={{ color: BG }}>
                 Imam Bonjol no. 27, Bandung.
               </p>
+              {specialHoursNotice() && (
+                <p className="font-sans font-medium leading-relaxed mb-2" style={{ color: CHRISTMAS_ON ? GOLD_LIGHT : BG }}>
+                  {specialHoursNotice()}
+                </p>
+              )}
               <p className="font-sans font-light leading-relaxed mb-8" style={{ color: "rgba(255,249,241,0.85)" }}>
                 Check our Instagram for any temporary closures or special pop-up hours before you visit.
               </p>
